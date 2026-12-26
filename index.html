@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v453">
+<meta name="app-version" content="v454">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,14 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v454 同步同事版注意（boss 要求統計也改隱藏下拉
+     再閱讀）：只改 index.html，manifest／圖示／
+     sw.js 不用動。統計使用明細每筆的處理地點與
+     雲端檔名先收起來，點下方「詳細資訊」下拉展開
+     再閱讀（跟審查／刪除同一排，展開狀態記住，
+     15 秒同步重繪不自己收回，點展開內容不跳改
+     人員選單）；處理人員／詢問人／事故時間／事故
+     地點與上傳、審查標籤照舊直接看。
      v453 同步同事版注意（boss 雲端清單三點：一下一行、
      上傳資訊改隱藏下拉再閱讀、空白太多）：只改
      index.html，manifest／圖示／sw.js 不用動。雲端
@@ -2526,6 +2534,27 @@ html[data-theme="dusk"] .cover-clouds{
 .stats-actions .stats-verify-btn,
 .stats-actions .stats-del-btn{flex:1 1 0;width:auto;min-width:0;
   min-height:34px;margin-bottom:0}
+/* 詳細資訊下拉（v454，boss 要求統計也改隱藏下拉再閱讀，
+   跟雲端清單同一套）：處理地點／雲端檔名先收起來，
+   「詳細資訊」跟審查／刪除同一排，點開才在按鈕下方
+   展開閱讀，一頁看得到更多筆 */
+.stats-actions .stats-detail-btn{flex:1 1 0;width:auto;min-width:0;
+  min-height:34px;margin-bottom:0;padding:3px 2px;
+  border-radius:8px;border:1.5px solid var(--line);
+  background:transparent;color:var(--muted);
+  font-size:12px;font-weight:800;white-space:nowrap}
+.stats-detail-btn .stats-detail-arrow{display:inline-block;
+  margin-left:3px;font-size:10px;transition:transform .15s ease}
+.stats-detail-btn[aria-expanded="true"] .stats-detail-arrow{
+  transform:rotate(180deg)}
+.stats-detail{margin-top:6px;cursor:default}
+.stats-detail[hidden]{display:none}
+.stats-detail .stats-sub{display:block;color:var(--muted);
+  font-size:12.5px;font-weight:700;line-height:1.45;
+  word-break:keep-all;overflow-wrap:break-word}
+@media (prefers-reduced-motion:reduce){
+  .stats-detail-btn .stats-detail-arrow{transition:none}
+}
 /* 同仁使用次數：處理員警姓名不斷行 */
 .stats-table td.stats-name{white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
@@ -4278,7 +4307,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v453</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v454</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -4376,7 +4405,9 @@ html.xmas-on .xmas-sleigh{display:block}
 <!-- 統計表格（開發者模式裡、需開發者密碼才進得來）：開啟時
      即時抓雲端最新資料，開著每 15 秒自動更新；緊湊排版看
      哪些同仁使用、使用次數、事故地點、事故時間、處理員警、
-     詢問人與有無上傳，明細每筆可刪除（同步刪雲端 PDF），底部「刪除全部」
+     詢問人與有無上傳，明細每筆的處理地點／雲端檔名收在
+     「詳細資訊」下拉裡點開再閱讀（v454），每筆可刪除
+     （同步刪雲端 PDF），底部「刪除全部」
      一鍵刪全部（先跳確定提醒、再重輸一次開發者密碼），
      「統計 PDF」產生 PDF 檔。右上角「一鍵審查全部」（v422）
      按一下逐筆審查全部有編號案件（統計在開發者模式裡，
@@ -5123,7 +5154,14 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v453</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v454</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <p class="cl-brief"><span class="nb">統計詳細資訊收起</span><span class="nb">點開再閱讀</span>。</p>
+        <ul class="cl-detail">
+          <li>統計表格使用明細每筆的處理地點與雲端檔名改成先隱藏收起來，跟雲端筆錄清單一樣點「詳細資訊」下拉展開再閱讀，「詳細資訊」與「審查」「刪除」同一排，展開後重新整理不會自己收回，點展開的內容不會跳出改人員選單。處理人員、詢問人、事故時間、事故地點與已上傳、已審查標籤照舊直接看得到，一頁看得到更多筆。封面版號同步 v454。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v453</span><span class="changelog-date">2026/12/26</span></div>
         <p class="cl-brief"><span class="nb">一項一行</span><span class="nb">詳細資訊收起</span><span class="nb">空白變少</span>。</p>
         <ul class="cl-detail">
           <li>雲端筆錄清單每筆改成一項一行：處理人員、詢問人、事故時間、事故地點各占一行，事故時間不再擠在詢問人後面。上傳時間、還剩約幾天移垃圾桶、檔案大小、防竄改編號與已審查標籤先隱藏收起來，點卡片下方「詳細資訊」下拉展開再閱讀，展開後重新整理不會自己收回。右邊箭頭欄拿掉、文字用滿整寬，「詳細資訊」與「改人員」同一排，空白變少、一頁看得到更多筆。改人員功能不變，一樣不用密碼。封面版號同步 v453。</li>
@@ -5134,13 +5172,6 @@ html.xmas-on .xmas-sleigh{display:block}
         <p class="cl-brief"><span class="nb">改人員移到下方</span><span class="nb">雲端清單不斷句</span>。</p>
         <ul class="cl-detail">
           <li>雲端筆錄清單每筆的「改人員」按鈕從右邊移到卡片下方整排，文字改用滿寬，不再被按鈕擠窄。檔名、處理人員、詢問人、事故時間地點、上傳與還剩天數、防竄改編號與審查標籤都以完整詞組為單位換行，盡量不要斷句（詢問人、公里數、還剩約幾天移垃圾桶、檔名同步中、已審查・未竄改都不拆開）。改人員功能不變，一樣不用密碼。封面版號同步 v452。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v451</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">表格詢問人</span><span class="nb">永遠留空白</span>。</p>
-        <ul class="cl-detail">
-          <li>表格右上角「詢問人」永遠空白：預覽、PDF、圖片、列印都不再印開始前點選的姓名，當事人表右上角與傷者筆錄詢問人欄都只留空白線，印出來再親簽。開始前選詢問人照舊，統計、雲端清單與雲端檔名還是記這一位，分享處理人員也照舊先勾這一位。封面版號同步 v451。</li>
         </ul>
       </li>
     </ul>
@@ -17937,6 +17968,8 @@ var STATS_LOCAL_KEY="trafficStatsUsageV1";
 var statsSessionEvents={}; /* 本次開啟同一件重按分享只記一次（重試不重複計次） */
 var statsBusy=false,statsTimer=null,statsLastRows=[];
 var statsVerifyState={}; /* 查驗結果：key→{state:busy|ok|bad}，自動更新重繪不消失 */
+var statsDetailOpen={}; /* 詳細資訊展開狀態（v454）：記住哪幾筆已展開，
+   15 秒同步／審查逐筆重繪時不自己收回，讀到一半不被打斷 */
 function statsHash(t){
   var h=5381,i;
   t=String(t||"");
@@ -19375,6 +19408,11 @@ function renderStats(rows){
           +esc(syncedCloudFileName(r.officer,r.asker,r.mid,
             r.fileName))+'</span>'
         : "";
+      /* 詳細資訊先隱藏（v454）：處理地點／雲端檔名收在
+         下拉裡，點「詳細資訊」展開再閱讀；兩樣都沒有
+         就不放這顆按鈕 */
+      var hasDetail=!!(sub||fileLine);
+      var detailOpen=hasDetail && !!statsDetailOpen[statsRowKey(r)];
       var armed=statsDeleteArmKey===statsRowKey(r);
       var vState=statsRowVerifyState(r);
       /* 審查標籤即時變色：審查中…／綠色已審查・未竄改／
@@ -19403,9 +19441,17 @@ function renderStats(rows){
         +'<span>詢問人：<b>'+esc(r.asker||"未填")+'</b></span>'
         +'<span class="stats-asker-edit">更改 ›</span></button>'
         +'<div class="stats-time">'+esc(r.accidentTime)+'</div>'
-        +'<div class="stats-place">'+esc(r.accidentPlace)+'</div>'+sub
-        +fileLine
+        +'<div class="stats-place">'+esc(r.accidentPlace)+'</div>'
         +'<div class="stats-actions">'
+        +(hasDetail
+          ? '<button type="button" class="stats-detail-btn"'
+            +' data-stats-detail="'+i+'"'
+            +' aria-expanded="'+(detailOpen ? "true" : "false")+'"'
+            +' aria-controls="statsDetail'+i+'"'
+            +' aria-label="詳細資訊：處理地點與雲端檔名">'
+            +'詳細資訊<span class="stats-detail-arrow"'
+            +' aria-hidden="true">▾</span></button>'
+          : "")
         +'<button type="button" class="stats-verify-btn"'
         +' data-stats-verify="'+i+'"'
         +((vState && vState.state==="busy") || verifyAllBusy
@@ -19416,7 +19462,12 @@ function renderStats(rows){
         +(armed ? " confirm" : "")+'" data-stats-del="'+i+'"'
         +(verifyAllBusy ? " disabled" : "")
         +' aria-label="刪除這筆統計紀錄與雲端 PDF">'
-        +(armed ? "確定" : "刪除")+'</button></div></article>';
+        +(armed ? "確定" : "刪除")+'</button></div>'
+        +(hasDetail
+          ? '<div class="stats-detail" id="statsDetail'+i+'"'
+            +(detailOpen ? "" : " hidden")+'>'+sub+fileLine+'</div>'
+          : "")
+        +'</article>';
     }).join("")
     +'</div>';
   body.innerHTML=html;
@@ -19817,6 +19868,27 @@ if(statsDeleteAllBack) statsDeleteAllBack.addEventListener("click",function(e){
    沒點就自己恢復「刪除」，避免誤刪 */
 var statsBodyEl=document.getElementById("statsBody");
 if(statsBodyEl) statsBodyEl.addEventListener("click",function(e){
+  /* 詳細資訊下拉（v454）：點開／收起處理地點與雲端檔名，
+     不重繪清單、捲動位置不跳，也不跳改人員選單；
+     狀態記住，15 秒同步重繪後展開的那筆保持展開。
+     點展開的內容本身也只閱讀、不開選單 */
+  var detailBtn=e.target.closest
+    ? e.target.closest("[data-stats-detail]") : null;
+  if(detailBtn){
+    e.preventDefault();
+    var dIdx=parseInt(detailBtn.getAttribute("data-stats-detail"),10);
+    var panel=document.getElementById("statsDetail"+dIdx);
+    var dRow=(statsLastRows||[])[dIdx];
+    if(panel){
+      var nowOpen=panel.hidden;
+      panel.hidden=!nowOpen;
+      detailBtn.setAttribute("aria-expanded",
+        nowOpen ? "true" : "false");
+      if(dRow) statsDetailOpen[statsRowKey(dRow)]=nowOpen;
+    }
+    return;
+  }
+  if(e.target.closest && e.target.closest(".stats-detail")) return;
   var vBtn=e.target.closest
     ? e.target.closest("[data-stats-verify]") : null;
   if(vBtn){
