@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v454">
+<meta name="app-version" content="v455">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,13 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v455 同步同事版注意（boss 要求雲端筆錄上方綠色
+     字體只留最後一句「之後開啟雲端檔案／統計會自動
+     再同步。」）：只改 index.html，manifest／圖示／
+     sw.js 不用動。改人員後端同步待完成時，綠色提示
+     不再顯示處理人員／詢問人與已存檔說明，只留
+     「之後開啟雲端檔案／統計會自動再同步。」一句；
+     存檔與自動再同步功能不變。
      v454 同步同事版注意（boss 要求統計也改隱藏下拉
      再閱讀）：只改 index.html，manifest／圖示／
      sw.js 不用動。統計使用明細每筆的處理地點與
@@ -4307,7 +4314,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v454</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v455</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5154,7 +5161,14 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v454</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v455</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <p class="cl-brief"><span class="nb">綠色提示只留最後一句</span>。</p>
+        <ul class="cl-detail">
+          <li>雲端筆錄上方綠色提示精簡：改人員後端同步待完成時，只顯示「之後開啟雲端檔案／統計會自動再同步。」一句，不再顯示處理人員、詢問人與已存檔說明。存檔與之後自動再同步功能不變。封面版號同步 v455。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v454</span><span class="changelog-date">2026/12/26</span></div>
         <p class="cl-brief"><span class="nb">統計詳細資訊收起</span><span class="nb">點開再閱讀</span>。</p>
         <ul class="cl-detail">
           <li>統計表格使用明細每筆的處理地點與雲端檔名改成先隱藏收起來，跟雲端筆錄清單一樣點「詳細資訊」下拉展開再閱讀，「詳細資訊」與「審查」「刪除」同一排，展開後重新整理不會自己收回，點展開的內容不會跳出改人員選單。處理人員、詢問人、事故時間、事故地點與已上傳、已審查標籤照舊直接看得到，一頁看得到更多筆。封面版號同步 v454。</li>
@@ -5165,13 +5179,6 @@ html.xmas-on .xmas-sleigh{display:block}
         <p class="cl-brief"><span class="nb">一項一行</span><span class="nb">詳細資訊收起</span><span class="nb">空白變少</span>。</p>
         <ul class="cl-detail">
           <li>雲端筆錄清單每筆改成一項一行：處理人員、詢問人、事故時間、事故地點各占一行，事故時間不再擠在詢問人後面。上傳時間、還剩約幾天移垃圾桶、檔案大小、防竄改編號與已審查標籤先隱藏收起來，點卡片下方「詳細資訊」下拉展開再閱讀，展開後重新整理不會自己收回。右邊箭頭欄拿掉、文字用滿整寬，「詳細資訊」與「改人員」同一排，空白變少、一頁看得到更多筆。改人員功能不變，一樣不用密碼。封面版號同步 v453。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v452</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">改人員移到下方</span><span class="nb">雲端清單不斷句</span>。</p>
-        <ul class="cl-detail">
-          <li>雲端筆錄清單每筆的「改人員」按鈕從右邊移到卡片下方整排，文字改用滿寬，不再被按鈕擠窄。檔名、處理人員、詢問人、事故時間地點、上傳與還剩天數、防竄改編號與審查標籤都以完整詞組為單位換行，盡量不要斷句（詢問人、公里數、還剩約幾天移垃圾桶、檔名同步中、已審查・未竄改都不拆開）。改人員功能不變，一樣不用密碼。封面版號同步 v452。</li>
         </ul>
       </li>
     </ul>
@@ -18976,9 +18983,8 @@ function applyStatsSync(row,officer,asker,res,localOnly,pendingSync){
     +"；詢問人："+(asker||"未填");
   var doneMsg;
   if(pendingSync)
-    doneMsg=doneLabel+"。已存檔，後端同步待完成："
-      +"畫面先以新人員為準，之後開啟雲端檔案／統計"
-      +"會自動再同步。";
+    /* v455：綠色提示只留最後一句（boss 要求） */
+    doneMsg="之後開啟雲端檔案／統計會自動再同步。";
   else if(localOnly)
     doneMsg=doneLabel+"（這筆只有本機紀錄）。";
   else if(row.uploaded===true)
