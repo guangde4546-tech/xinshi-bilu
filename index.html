@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v457">
+<meta name="app-version" content="v458">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,13 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v458 同步同事版注意（boss 實測處理人員跟詢問人
+     無法選取同一個人）：只改 index.html，manifest／
+     圖示／sw.js 不用動。改人員選單改成依目前模式
+     分開選：處理人員模式只加／取消處理人員、詢問人
+     模式只加／取消詢問人，同一位可以同時是處理
+     人員跟詢問人（藍紅各半），取消其中一種不影響
+     另一種；手動輸入同名也一樣。存檔同步照舊。
      v457 同步同事版注意（boss 要求審查記錄存後端、
      同步顯示已審查）：只改 index.html，manifest／
      圖示／sw.js 不用動。後端必須同步更新：verifyHash
@@ -305,10 +312,11 @@ window.addEventListener("appinstalled",function(){
    檔名還沒跟上時，開啟統計／雲端清單會自動把雲端
    檔名修到跟後端一樣，不只改檔名尾巴）；
    v434 打開更改時原本處理人員先以藍色按選狀態亮起，
-   目前詢問人紅色打勾，一眼分得出；v435 已選取的按一下
-   取消變空白：藍色原本人員按一下變空白、不直接送出，
-   再按一下才選為詢問人，紅色目前詢問人按一下取消變
-   未填、雲端檔名尾巴一併拿掉；v436 變更人員先選好、
+   目前詢問人紅色打勾，一眼分得出；v458 起依目前模式
+   分開選，同一位可以同時是處理人員跟詢問人（藍紅
+   各半），處理人員模式按一下只加／取消處理人員、
+   詢問人模式按一下只加／取消詢問人，取消一種不影響
+   另一種；v436 變更人員先選好、
    按「確定存檔」才真的存檔同步後端，點選當下不送出，
    按取消返回不更改），
    明細每筆可刪除（兩段確認；進開發者
@@ -1657,8 +1665,9 @@ select option{color:var(--ink)}
    上面的紅色打勾，兩種狀態一眼分得出。同一位既是
    處理人員又是詢問人時藍紅各半（v441 修：以前紅色
    蓋住藍色，按掉處理人員畫面沒變、看起來按不掉）。
-   已選取的按一下取消變空白（v435／v441：處理人員
-   與詢問人一起取消、整顆變回空白），見 onStatsAskerPick */
+   v458 起依目前模式分開選：同一位可以同時是處理
+   人員跟詢問人，按一下只加／取消目前模式那一種，
+   另一種不動，見 onStatsAskerPick */
 .member-pick-btn.is-original{border-color:#2f6fd0;
   background:var(--stats-row-alt)}
 .member-pick-btn.is-original .mp-no{color:#2f6fd0}
@@ -4343,7 +4352,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v457</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v458</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -4482,7 +4491,8 @@ html.xmas-on .xmas-sleigh{display:block}
 <!-- 統計明細更改處理人員／詢問人（v433 詢問人、v440 全部同步）：
      使用明細整筆點進去開這張，上方切換「處理人員（複選）」
      ／「詢問人（單選）」，藍色是處理人員已選取、紅色是詢問人，
-     已選取的按一下取消變空白，其他可手動輸入；
+     同一位可以兩種都選（v458），按一下只加／取消目前模式
+     那一種，其他可手動輸入；
      點選當下不存檔，按底部「確定存檔」才存，存檔一次同步
      後端統計紀錄、雲端清單顯示與雲端 PDF 檔名（處理人員在前、
      詢問人在後），後端沒回同步成功不假裝改好，
@@ -4493,7 +4503,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <div class="share-format-head">
       <h2 id="statsAskerTitle">更改<span class="t-officer">處理人員</span>／<span class="t-asker">詢問人</span></h2>
     </div>
-    <p class="member-pick-hint" id="statsAskerHint">藍色是<span class="t-officer">處理人員</span>、紅色是<span class="t-asker">詢問人</span>；按「確定存檔」後後端與雲端全部同步。</p>
+    <p class="member-pick-hint" id="statsAskerHint">藍色是<span class="t-officer">處理人員</span>、紅色是<span class="t-asker">詢問人</span>，同一位可以兩種都選；按「確定存檔」後後端與雲端全部同步。</p>
     <div class="stats-sync-modes" role="group" aria-label="更改處理人員或詢問人">
       <button type="button" id="statsSyncModeOfficer" data-stats-sync-mode="officer" aria-pressed="true">處理人員（複選）</button>
       <button type="button" id="statsSyncModeAsker" data-stats-sync-mode="asker" aria-pressed="false">詢問人（單選）</button>
@@ -5190,7 +5200,14 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v457</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v458</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <p class="cl-brief"><span class="nb">處理人員跟詢問人</span><span class="nb">可以選同一位</span>。</p>
+        <ul class="cl-detail">
+          <li>改人員選單修正：同一位可以同時選為處理人員跟詢問人。以前已選處理人員的人切到詢問人再點會被取消、選不上去；現在依目前模式分開選，處理人員模式只加／取消處理人員、詢問人模式只加／取消詢問人，同一位兩種都選時藍紅各半，取消其中一種不影響另一種，手動輸入同名也一樣。選好按「確定存檔」後後端與雲端全部同步照舊。封面版號同步 v458。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v457</span><span class="changelog-date">2026/12/26</span></div>
         <p class="cl-brief"><span class="nb">審查記錄存後端</span><span class="nb">同步顯示已審查</span>。</p>
         <ul class="cl-detail">
           <li>審查結果改存後端，不再只存在審查那支手機：管理者審查完成後，雲端檔案與統計都套用後端審查記錄，同事不用密碼、換手機或換瀏覽器重新整理，也會顯示綠色「已審查・未竄改」或紅色「已審查有變更」，不再變回待審查。舊版只存在手機的已審查紀錄，解鎖開發者模式開啟雲端檔案或統計時會自動重審並補存後端。封面版號同步 v457。</li>
@@ -5201,13 +5218,6 @@ html.xmas-on .xmas-sleigh{display:block}
         <p class="cl-brief"><span class="nb">已審查改到下一行</span>。</p>
         <ul class="cl-detail">
           <li>雲端筆錄上方綠色審查彙總換行：沒有新增案件時，第一行「已審查：沒有新增案件，不用重查。」、「已審查・未竄改幾筆、已審查有變更幾筆」改到下一行，不再擠在同一句後面斷句。自動／一鍵審查完成彙總同樣把「已審查・未竄改…」放到下一行。封面版號同步 v456。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v455</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">綠色提示只留最後一句</span>。</p>
-        <ul class="cl-detail">
-          <li>雲端筆錄上方綠色提示精簡：改人員後端同步待完成時，只顯示「之後開啟雲端檔案／統計會自動再同步。」一句，不再顯示處理人員、詢問人與已存檔說明。存檔與之後自動再同步功能不變。封面版號同步 v455。</li>
         </ul>
       </li>
     </ul>
@@ -19169,9 +19179,11 @@ function deleteStatsRow(row){
 }
 /* 更改處理人員／詢問人（v433 詢問人、v440 全部同步）：
    使用明細整筆點進去開這張，上方切換模式——
-   「處理人員（複選）」藍色已選取、按一下取消變空白、
+   「處理人員（複選）」藍色已選取、按一下取消、
    再按一下加回來；「詢問人（單選）」紅色打勾、按一下
-   取消變空白、點其他人換人。點選只改暫存，按底部
+   取消、點其他人換人。v458 起兩種分開選，同一位
+   可以同時是處理人員跟詢問人，取消一種不影響另一種。
+   點選只改暫存，按底部
    「確定存檔」才一次送後端：後端統計紀錄、雲端清單
    顯示與雲端 PDF 檔名（處理人員在前、詢問人在後）
    全部同步同一筆，不只改檔名尾巴。後端沒回全部同步
@@ -19223,8 +19235,8 @@ function setStatsAskerPendingSummary(){
     +(statsAskerPendingChanged()
       ? "按「確定存檔」後，後端統計、雲端清單與雲端檔名"
         +"全部同步；按取消不更改。"
-      : "藍色是處理人員、紅色是詢問人，已選取的按一下"
-        +"取消變空白。"),false);
+      : "藍色是處理人員、紅色是詢問人，同一位可以兩種"
+        +"都選；按一下只取消目前選的那一種。"),false);
 }
 function statsManualExtraForMode(){
   if(statsSyncMode==="asker"){
@@ -19261,9 +19273,11 @@ function updateStatsAskerState(){
     btn.setAttribute("aria-label",name
       +(isOfficer ? "，處理人員已選取" : "")
       +(isAsker ? "，詢問人已選取" : "")
-      +((isOfficer || isAsker) ? "，按一下取消變空白"
-        : statsSyncMode==="officer" ? "，按一下選為處理人員"
-        : "，按一下選為詢問人"));
+      +(statsSyncMode==="officer"
+        ? (isOfficer ? "，按一下取消處理人員"
+          : "，按一下選為處理人員")
+        : (isAsker ? "，按一下取消詢問人"
+          : "，按一下選為詢問人")));
     btn.disabled=statsAskerBusy;
   });
   var manualBtn=document.getElementById("statsAskerManualBtn");
@@ -19306,21 +19320,20 @@ function renderStatsAskerGrid(){
   });
 }
 /* 點選先變更、按「確定存檔」才存，只改暫存。
-   已選取的人（處理人員、詢問人，或同一位兩種都是）
-   按一下整顆取消變空白（v441 修原本選的人按不掉：
-   以前在處理人員模式按掉既是詢問人的人，紅色還在、
-   畫面看起來沒取消）；空白的人按一下，依目前模式
-   選為處理人員（複選）或詢問人（單選） */
+   v458 起依目前模式分開選：處理人員模式只加／取消
+   處理人員、詢問人模式只加／取消詢問人，同一位可以
+   同時是處理人員跟詢問人（藍紅各半），取消其中一種
+   不影響另一種。以前已選一種的人在另一種模式按下去
+   會整顆取消、選不上去（boss 實測無法選同一位） */
 function onStatsAskerPick(name){
   var row=statsAskerCurrentRow();
   if(!row || statsAskerBusy) return;
-  var idx=statsOfficerPending.indexOf(name);
-  var isAsker=!!statsAskerPending && statsAskerPending===name;
-  if(idx>=0 || isAsker){
+  if(statsSyncMode==="officer"){
+    var idx=statsOfficerPending.indexOf(name);
     if(idx>=0) statsOfficerPending.splice(idx,1);
-    if(isAsker) statsAskerPending="";
-  }else if(statsSyncMode==="officer"){
-    statsOfficerPending.push(name);
+    else statsOfficerPending.push(name);
+  }else if(statsAskerPending===name){
+    statsAskerPending="";
   }else{
     statsAskerPending=name;
     statsAskerManualOn=false;
@@ -19365,7 +19378,7 @@ function openStatsAskerEditor(row,mode,opts){
   if(hint) hint.innerHTML=esc(row.accidentTime)+"・"
     +esc(row.accidentPlace)
     +"。藍色是<span class=\"t-officer\">處理人員</span>、"
-    +"紅色是<span class=\"t-asker\">詢問人</span>；"
+    +"紅色是<span class=\"t-asker\">詢問人</span>，同一位可以兩種都選；"
     +"選好按「確定存檔」，後端與雲端全部同步。";
   var extra=statsManualExtraForMode();
   statsAskerManualOn=!!extra;
@@ -20470,25 +20483,34 @@ if(statsAskerConfirmBtn) statsAskerConfirmBtn.onclick=function(){
   saveStatsSync();
 };
 /* 手動輸入（不在名單裡的人）：處理人員模式加一位、
-   詢問人模式設為詢問人；再按一次手動輸入取消變空白 */
+   詢問人模式設為詢問人；再按一次手動輸入只取消目前
+   模式那一種（v458：手動同名兩種都選時另一種留著） */
 var statsAskerManualBtn=document.getElementById("statsAskerManualBtn");
 if(statsAskerManualBtn) statsAskerManualBtn.onclick=function(){
   if(statsAskerBusy) return;
   var input=document.getElementById("statsAskerManualName");
   if(statsAskerManualOn){
     statsAskerManualOn=false;
-    if(statsManualOfficerName){
-      var idx=statsOfficerPending.indexOf(
-        statsManualOfficerName);
-      if(idx>=0) statsOfficerPending.splice(idx,1);
-      if(statsAskerPending===statsManualOfficerName)
-        statsAskerPending="";
+    /* v458：只取消目前模式那一種，手動輸入同一位
+       同時是處理人員跟詢問人時，另一種留著 */
+    var extraName=statsManualExtraForMode();
+    if(statsSyncMode==="officer"){
+      var manualOfficerName=statsManualOfficerName
+        || extraName;
+      if(manualOfficerName){
+        var idx=statsOfficerPending.indexOf(
+          manualOfficerName);
+        if(idx>=0) statsOfficerPending.splice(idx,1);
+      }
       statsManualOfficerName="";
-    }else if(statsManualExtraForMode()){
-      var extraName=statsManualExtraForMode();
-      var eidx=statsOfficerPending.indexOf(extraName);
-      if(eidx>=0) statsOfficerPending.splice(eidx,1);
-      statsAskerPending="";
+    }else{
+      var manualAskerName=input
+        ? cleanFileNamePart(input.value)
+            .replace(/[（）()、,，;；/／]/g,"").trim()
+        : "";
+      if(extraName || (manualAskerName
+          && manualAskerName===statsAskerPending))
+        statsAskerPending="";
     }
     if(input) input.value="";
   }else{
