@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v459">
+<meta name="app-version" content="v460">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,15 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v460 同步同事版注意（boss 實測在 Muse 裡點
+     「好，加入」變黑畫面、網址列顯示 intent://）：
+     只改 index.html，manifest／圖示／sw.js 不用動。
+     Muse 等 App 內嵌畫面（iframe）裡不再用 intent
+     跳轉（會被 App 攔下變黑畫面），改用一般連結
+     （https、target _blank，跟雲端資料夾同款）開
+     正式網頁帶 #install，新畫面直接問「加入桌面
+     嗎？」；intent 只留給不在 iframe 裡的 App 分頁
+     （Custom Tab）跳完整瀏覽器用。
      v459 同步同事版注意（boss 實測進入開發者
      沒看到留言）：只改 index.html，manifest／
      圖示／sw.js 不用動。開發者模式點「評分及
@@ -4369,7 +4378,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v459</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v460</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5217,7 +5226,14 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v459</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v460</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <p class="cl-brief"><span class="nb">加入桌面</span><span class="nb">不再變黑畫面</span>。</p>
+        <ul class="cl-detail">
+          <li>修在 Muse 裡點「好，加入」變黑畫面：內嵌畫面不再用 intent 跳轉（會被 App 攔下、只剩黑畫面），改開正式網頁（帶 #install），新畫面一樣直接問「加入桌面嗎？」，再按一次「好，加入」跳系統確認加入。在瀏覽器分頁裡加入桌面照舊。封面版號同步 v460。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v459</span><span class="changelog-date">2026/12/26</span></div>
         <p class="cl-brief"><span class="nb">開發者留言牆</span><span class="nb">移到最上方</span>。</p>
         <ul class="cl-detail">
           <li>開發者模式點「評分及建議」改成留言牆在最上方，公開與不公開留言一進來就看得到、每則下方可回覆，給星星留言表單移到留言牆下方；讀取中、讀取失敗與真的沒有留言分開顯示。解鎖前抓的公開清單不會再蓋掉解鎖後抓的開發者清單，進入開發者選單也會重新抓一次新留言提醒。封面版號同步 v459。</li>
@@ -5228,13 +5244,6 @@ html.xmas-on .xmas-sleigh{display:block}
         <p class="cl-brief"><span class="nb">處理人員跟詢問人</span><span class="nb">可以選同一位</span>。</p>
         <ul class="cl-detail">
           <li>改人員選單修正：同一位可以同時選為處理人員跟詢問人。以前已選處理人員的人切到詢問人再點會被取消、選不上去；現在依目前模式分開選，處理人員模式只加／取消處理人員、詢問人模式只加／取消詢問人，同一位兩種都選時藍紅各半，取消其中一種不影響另一種，手動輸入同名也一樣。選好按「確定存檔」後後端與雲端全部同步照舊。封面版號同步 v458。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v457</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">審查記錄存後端</span><span class="nb">同步顯示已審查</span>。</p>
-        <ul class="cl-detail">
-          <li>審查結果改存後端，不再只存在審查那支手機：管理者審查完成後，雲端檔案與統計都套用後端審查記錄，同事不用密碼、換手機或換瀏覽器重新整理，也會顯示綠色「已審查・未竄改」或紅色「已審查有變更」，不再變回待審查。舊版只存在手機的已審查紀錄，解鎖開發者模式開啟雲端檔案或統計時會自動重審並補存後端。封面版號同步 v457。</li>
         </ul>
       </li>
     </ul>
@@ -21601,8 +21610,11 @@ document.getElementById("btnBackCover").onclick=goToCover;
      等滿 6 秒還沒備好就出現一行選單位置備援，
      之後安裝鍵才備好一樣會提醒再按一次；
    3 不在正式網頁（Muse／LINE 等 App 內嵌畫面，或
-     其他網址）：直接用手機預設瀏覽器打開正式網頁
-     （帶 #install），新畫面一樣直接問「加入桌面嗎？」；
+     其他網址）：打開正式網頁（帶 #install），新畫面
+     一樣直接問「加入桌面嗎？」；內嵌畫面（iframe）
+     用一般連結開、不用 intent（v460，intent 在
+     Muse 裡會被攔下變黑畫面），intent 只給非
+     iframe 的 App 分頁跳完整瀏覽器；
    4 iPhone 一樣跳這個問句：蘋果不開放任何網頁直接
      跳安裝鍵，按「好，加入」出現紅色箭頭＋
      「按分享圖示 → 加入主畫面」，照著按加入。
@@ -21753,6 +21765,11 @@ function installShowFallbackWithCheck(){
    跳不過去（1.6 秒後還在這頁）就出現選單步驟，
    不默默沒反應 */
 function installOpenFullBrowser(){
+  /* v460：Muse 等 App 內嵌畫面（iframe）裡用 intent
+     會被 App 攔下變黑畫面（boss 實測網址列顯示
+     intent://…、整頁黑），這種畫面一律改開正式
+     網頁連結加入，intent 只給非 iframe 的 App 分頁 */
+  if(installEmbedded) return installOpenOfficial();
   var target="https://guangde4546-tech.github.io"
     +"/xinshi-bilu/?install=full";
   var yes=document.getElementById("btnInstallYes");
@@ -21940,6 +21957,24 @@ function installFirePrompt(){
    新畫面一開就直接問「加入桌面嗎？」。開成功才記住
    不再主動跳；被擋下就留在問句畫面，可再按一次 */
 function installOpenOfficial(){
+  /* v460：Muse 等內嵌畫面用一般連結開正式網頁
+     （target _blank，跟雲端資料夾按鈕同款，App 會
+     交給瀏覽器開），不用 intent、也不靠 window.open
+     （內嵌畫面常被擋、按了像沒反應） */
+  if(installEmbedded){
+    try{
+      var a=document.createElement("a");
+      a.href=COVER_UPDATE_URL+"#install";
+      a.target="_blank";
+      a.rel="noopener";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }catch(e){}
+    markInstallPromptSeen();
+    closeInstallModal();
+    return true;
+  }
   var opened=null;
   try{ opened=window.open(COVER_UPDATE_URL+"#install","_blank"); }
   catch(e){}
@@ -22051,10 +22086,13 @@ function installYes(){
     return;
   }
   if(installEmbedded || installInApp || !installOnOfficial()){
-    /* Android 在 App 分頁／內嵌畫面：跳預設瀏覽器
-       完整畫面加入；已跳過一次（?install=full）
-       不再跳，改出現步驟，避免無限跳轉 */
-    if(installDetectedOS==="android"){
+    /* Android 在 App 分頁（非內嵌 iframe）：用 intent
+       跳預設瀏覽器完整畫面加入；已跳過一次
+       （?install=full）不再跳，改出現步驟，避免無限
+       跳轉。Muse 等內嵌畫面（iframe）不用 intent
+       （v460，boss 實測變黑畫面），改開正式網頁
+       連結（帶 #install）加入 */
+    if(installDetectedOS==="android" && !installEmbedded){
       if(installOpenedFull) installShowFallbackWithCheck();
       else installOpenFullBrowser();
       return;
