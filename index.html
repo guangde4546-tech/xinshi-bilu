@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v446">
+<meta name="app-version" content="v447">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -46,26 +46,52 @@
      上傳後實開正式網頁的 manifest.json、icon-192.png、
      icon-512.png 三個網址確認 200 不是 404，再回報。
      Muse 畫面裡這三個根目錄檔案不存在沒關係，按
-     「好，加入」照舊開正式網頁加入 -->
+     「好，加入」照舊開正式網頁加入。
+     v447 同步同事版注意（boss 實測 v446 按「好，加入」
+     還是沒跳安裝鍵）：根目錄 manifest.json 必須是
+     assets/manifest.json 原文（name／short_name
+     「談話紀錄表」、start_url "."、無 id／scope／
+     orientation，跟手帳同形），不要再自己改寫成
+     「心識筆錄 v446」那種內容；icon-192.png／
+     icon-512.png 用 assets/ 原檔。sw.js 改放
+     assets/sw.js（解除舊註冊的清除版，見下方 script
+     說明），或直接刪掉根目錄 sw.js。上傳後實開
+     manifest.json 確認內容是「談話紀錄表」再回報 -->
 <script>
-/* 加入桌面的系統下載視窗（Android 手機預設瀏覽器的
+/* 加入桌面的系統安裝視窗（Android 手機預設瀏覽器的
    beforeinstallprompt，v442 起預設不用 Chrome）只在開頁
-   不久跳一次、錯過就沒了，主程式在頁尾、整頁解析完才
+   後跳一次、錯過就沒了，主程式在頁尾、整頁解析完才
    註冊監聽可能來不及；先在 head 就接住存起來，按
    「好，加入」時直接跳出來確認，跟手帳同樣寫法。
-   sw.js 放在網站根目錄（同步時 data:application/javascript;base64,Lyog562G6YyE5Yqg5YWl5qGM6Z2i55qEIHNlcnZpY2Ugd29ya2Vy77yIdjQ0Nu+8ie+8mgogICDkuIvovInoqK3lrpogdjQ0NiDmlLnot5/mv5/lt57oqJjluLPmiYvluLPlkIzkuIDlpZfvvJptYW5pZmVzdCDoiIflnJbnpLoKICAg55So57ay56uZ5qC555uu6YyE55yf5qqU5qGI77yIbWFuaWZlc3QuanNvbu+8i2ljb24tMTkyLnBuZ++8iwogICBpY29uLTUxMi5wbmfvvInvvIzmjInjgIzlpb3vvIzliqDlhaXjgI3miY3mnIPlg4/miYvluLPkuIDmqKPot7Pns7vntbEKICAg5LiL6LyJ6Y2144CC5LmL5YmNIG1hbmlmZXN0IOiiq+Wjk+aIkCBkYXRhOiDlhafltYzmoLzlvI/jgIHlnJbnpLoKICAg5oyH5ZCR5rKS5LiK57ea55qEIGFzc2V0cy8g5qqU5qGI77yI5a+m5p+lIDQwNO+8ie+8jOWIpOWumuS4jeWPr+WuieijneOAgQogICDns7vntbHkuIvovInoppbnqpfkuIDnm7TkuI3ot7PjgIIKICAg5ZCM5LqL54mI5ZCM5q2l5pmC77ya6YCZ5YCL5qqU5pS+57ay56uZ5qC555uu6YyEIHN3Lmpz77yI6LefIGluZGV4Lmh0bWwKICAg5ZCM5LiA5bGk77yJ77yMc2NvcGUg5omN5ra16JOL5pW06aCB77yb5Y+m5aSW5b+F6aCI5oqKCiAgIGFzc2V0cy9tYW5pZmVzdC5qc29u44CBYXNzZXRzL2ljb24tMTkyLnBuZ+OAgQogICBhc3NldHMvaWNvbi01MTIucG5nIOS7peecn+aqlOahiOS4iuWCs+WIsCByZXBvIOagueebrumMhAogICDvvIjkuI3opoHmlL4gYXNzZXRzL+OAgeS4jeimgeWFp+W1jOaIkCBkYXRhOu+8ie+8jOS4iuWCs+W+jOWvpumWiwogICBtYW5pZmVzdC5qc29uIOiIh+WFqeW8teWcluekuue2suWdgOeiuuiqjSAyMDAg5LiN5pivIDQwNOOAggogICDpgJnoo6HkuI3lv6vlj5bku7vkvZXmnbHopb/vvJrmr4/mrKHpg73lkJHkvLrmnI3lmajmipPmnIDmlrDniYjvvIwKICAg6YG/5YWN5ZCM5LqL5omL5qmf55WZ6JGX6IiK54mI562G6YyE77yI5pu05paw5oyJ6YiV54Wn5bi45pyJ5pWI77yJICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChlKSB7CiAgc2VsZi5za2lwV2FpdGluZygpOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChlKSB7CiAgZS53YWl0VW50aWwoc2VsZi5jbGllbnRzLmNsYWltKCkpOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChlKSB7CiAgLyog5Y+q5Zue5oeJ5ZCM57ay56uZ55qEIEdFVO+8iOWuieijneWIpOWumuimgeaKk+mmlumgge+8j21hbmlmZXN077yP5ZyW56S677yJ77ybCiAgICAg5YW25LuW6KuL5rGC77yI6Zuy56uv5LiK5YKz562J77yJ5LiN5pSU5oiq44CC5LiN5b+r5Y+W44CB55u05o6l6LWw57ay6LevICovCiAgaWYgKGUucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgdmFyIHVybDsKICB0cnkgeyB1cmwgPSBuZXcgVVJMKGUucmVxdWVzdC51cmwpOyB9IGNhdGNoIChlcnIpIHsgcmV0dXJuOyB9CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CiAgZS5yZXNwb25kV2l0aChmZXRjaChlLnJlcXVlc3QpKTsKfSk7Cg== 放 repo
-   根目錄，scope 才涵蓋整頁）；App 內嵌畫面（Muse 裡）
-   不註冊、照舊開正式網頁加入 */
+   v447 不再註冊 service worker：手帳沒有 service
+   worker、按了就跳安裝鍵，筆錄有、一直不跳（boss
+   v446 在三星瀏覽器實測只等到選單備援文字），差別
+   就剩這個。以前註冊過的在這裡解除註冊、快取清掉，
+   下次打開就跟手帳一樣乾淨；個人範本存在
+   localStorage，不受影響。App 內嵌畫面（Muse 裡）
+   不處理、照舊開正式網頁加入 */
 window.__deferredInstallPrompt=null;
+window.__installPromptReadyAt=0;
 if("serviceWorker" in navigator && window.self===window.top){
   try{
-    navigator.serviceWorker.register("sw.js",
-      {updateViaCache:"none"}).catch(function(){});
+    navigator.serviceWorker.getRegistrations()
+      .then(function(regs){
+        regs.forEach(function(r){
+          r.unregister().catch(function(){});
+        });
+      }).catch(function(){});
+  }catch(e){}
+  try{
+    if(window.caches && caches.keys)
+      caches.keys().then(function(keys){
+        keys.forEach(function(k){ caches.delete(k); });
+      }).catch(function(){});
   }catch(e){}
 }
 window.addEventListener("beforeinstallprompt",function(e){
   e.preventDefault();
   window.__deferredInstallPrompt=e;
+  window.__installPromptReadyAt=Date.now();
   if(window.__onInstallPromptReady) window.__onInstallPromptReady();
 });
 window.addEventListener("appinstalled",function(){
@@ -200,7 +226,7 @@ window.addEventListener("appinstalled",function(){
    「請更新」，按「請更新」清網頁快取並強制載入 GitHub 最新版
    （個人範本保留；已有填寫內容時先跳確認，避免重載清空
    筆錄）；抓不到版號不亂猜，維持「檢查更新」／「檢查失敗」。
-   加入桌面視窗（v444，boss 要求不要說明）：打開直接問「加入桌面嗎？」，視窗只剩圖示、這一句和「好，加入／先不用」兩顆按鈕（按「先不用」就留在網頁版繼續用），不放任何說明文字、不跳瀏覽器選單教學；按「好，加入」直接跳系統確認加入，系統沒給確認視窗（App 內嵌畫面等）就直接開正式網頁加入，iPhone 只出現紅色箭頭指分享圖示；只跳第一、二次，按「先不用」兩次或真的安裝完成後不再主動跳出，按了「好，加入」但沒裝成功下次還會跳；彈孔動畫 v443 已整段拿掉，按任何按鈕都不出現。v446 下載設定改跟濟州記帳手帳同一套（根目錄真檔案 manifest.json＋icon-192.png＋icon-512.png，見 head 說明）：之前 manifest 被壓成 data: 內嵌、圖示 404，按「好，加入」不像手帳那樣跳系統下載鍵；同步同事版必須把這三個檔案上傳到 repo 根目錄並實開確認 200。
+   加入桌面視窗（v444，boss 要求不要說明）：打開直接問「加入桌面嗎？」，視窗只剩圖示、這一句和「好，加入／先不用」兩顆按鈕（按「先不用」就留在網頁版繼續用），不放任何說明文字、不跳瀏覽器選單教學；按「好，加入」直接跳系統確認加入，系統沒給確認視窗（App 內嵌畫面等）就直接開正式網頁加入，iPhone 只出現紅色箭頭指分享圖示；只跳第一、二次，按「先不用」兩次或真的安裝完成後不再主動跳出，按了「好，加入」但沒裝成功下次還會跳；彈孔動畫 v443 已整段拿掉，按任何按鈕都不出現。v446 下載設定改跟濟州記帳手帳同一套（根目錄真檔案 manifest.json＋icon-192.png＋icon-512.png，見 head 說明）：之前 manifest 被壓成 data: 內嵌、圖示 404，按「好，加入」不像手帳那樣跳系統下載鍵；同步同事版必須把這三個檔案上傳到 repo 根目錄並實開確認 200。v447 安裝鍵再修：拿掉 service worker（跟手帳一樣沒有，舊註冊自動解除）、打開先等系統安裝鍵準備好才跳問句（最多等約 35 秒）、按「好，加入」還沒準備好就等到準備好再按一次跳安裝（不再只等 6 秒就剩選單文字）；iPhone 一樣跳「加入桌面嗎？」好，加入／先不用，蘋果不開放網頁直接跳安裝鍵，按「好，加入」出現紅色箭頭＋「按分享圖示 → 加入主畫面」照著按加入。
    同事可切換時段、填表與新增自己的個人範本。
    預覽只記在本次開啟期間；問題六預設／服務區範本用內建範本，
    開發者模式改主線／服務區只套用在本次開啟期間，關閉後恢復預設；
@@ -3182,6 +3208,12 @@ html[data-theme="dusk"] .cover-clouds{
   white-space:nowrap}
 #btnInstallYes{flex:1.2 1 0}
 #btnInstallNo{flex:1 1 0}
+/* 系統安裝鍵準備好、等再按一次「好，加入」（v447）：
+   按鈕輕輕放大縮小提醒，不用彈孔、不用其他動畫 */
+#btnInstallYes.install-ready{animation:installReadyPulse .9s ease-in-out infinite}
+@keyframes installReadyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){
+  #btnInstallYes.install-ready{animation:none}}
 /* iPhone 加入桌面的紅色箭頭（v438，v444 拿掉文字牌）：
    固定在畫面最下面正中間、指向 Safari 工具列中間的
    「分享」圖示上下跳動，只有箭頭、沒有說明文字，
@@ -3192,6 +3224,13 @@ html[data-theme="dusk"] .cover-clouds{
   transform:translateX(-50%);pointer-events:none;
   bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .install-arrow.show{display:flex}
+/* iPhone 按「好，加入」後的一行字（v447）：蘋果不開放
+   網頁直接跳安裝鍵，箭頭上方加紅底白字牌，照著按
+   分享圖示 → 加入主畫面就完成；iPad 牌子在箭頭下方 */
+.install-arrow-label{background:var(--zebra-red);color:#fff;
+  font-size:16px;font-weight:800;line-height:1.35;
+  padding:8px 14px;border-radius:99px;white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .install-arrow svg{width:34px;height:34px;color:var(--zebra-red);
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.55));
   animation:installArrowBounce .8s ease-in-out infinite}
@@ -4098,7 +4137,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v446</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v447</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -4912,7 +4951,7 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
   </div>
 </div>
-<div class="install-arrow" id="installArrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v15M5 12l7 7 7-7"/></svg></div>
+<div class="install-arrow" id="installArrow" aria-hidden="true"><span class="install-arrow-label">按分享圖示 → 加入主畫面</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v15M5 12l7 7 7-7"/></svg></div>
 <!-- 檢查更新確認：已有填寫內容才跳，避免重載清空筆錄；個人範本保留 -->
 <div class="modal-back" id="updateModalBack">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
@@ -4940,7 +4979,16 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v446</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v447</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <p class="cl-brief"><span class="nb">安裝鍵修好</span><span class="nb">iPhone一樣問加入</span>。</p>
+        <ul class="cl-detail">
+          <li>按「好，加入」沒跳安裝鍵修好：拿掉 service worker、跟濟州記帳手帳一樣沒有（舊的會自動解除）；打開先等系統安裝鍵準備好才跳「加入桌面嗎？」，按「好，加入」直接跳系統安裝確認。還沒準備好會顯示「準備中」，準備好按鈕會提醒再按一次「好，加入」就跳安裝，不再只等 6 秒就只剩選單文字。</li>
+          <li>iPhone 一樣跳「加入桌面嗎？」，選項「好，加入／先不用」：蘋果不開放任何網頁直接跳安裝鍵，按「好，加入」會出現紅色箭頭和「按分享圖示 → 加入主畫面」，照著按就加入桌面；按「先不用」就留在網頁版繼續用。</li>
+          <li>之前沒裝成功的手機，打開會再跳出來問加入桌面（只跳第一、二次，按「先不用」兩次或加入完成後不再主動跳）。封面版號同步 v447。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v446</span><span class="changelog-date">2026/12/26</span></div>
         <p class="cl-brief"><span class="nb">下載改跟手帳一樣</span><span class="nb">按加入跳下載鍵</span>。</p>
         <ul class="cl-detail">
           <li>加入桌面下載設定改跟濟州記帳手帳同一套：下載設定與圖示改成網站根目錄真檔案（manifest.json＋icon-192.png＋icon-512.png），跟手帳寫法一字不差。之前筆錄的下載設定被壓成內嵌格式、圖示檔案沒上線，按「好，加入」不像手帳那樣跳出系統下載鍵；現在按「好，加入」直接跳系統下載確認。</li>
@@ -4954,15 +5002,6 @@ html.xmas-on .xmas-sleigh{display:block}
           <li>加入桌面下載修好：之前下載設定被壓成內嵌格式、圖示檔案沒上線，手機判定不能下載，按「好，加入」什麼都不跳；現在改真檔案，按「好，加入」直接跳系統下載確認。</li>
           <li>按「好，加入」等不到系統下載視窗，不再默默關掉：視窗留著並出現一行選單位置，照著按一樣加得到桌面。</li>
           <li>之前沒下載成功的手機，打開會再跳出來問加入桌面（只跳第一、二次，按「不用」兩次或加入完成後不再主動跳）。封面版號同步 v445。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v444</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">不要說明</span><span class="nb">直接問加入桌面</span>。</p>
-        <ul class="cl-detail">
-          <li>加入桌面視窗拿掉全部說明文字：只剩圖示、「加入桌面嗎？」和「好，加入／不用」兩顆按鈕，不再跳瀏覽器選單教學那一大段。</li>
-          <li>按「好，加入」直接跳系統確認加入；系統沒給確認視窗（例如在 App 裡打開）就直接開正式網頁加入，一樣不顯示說明。iPhone 按「好，加入」只出現紅色箭頭指分享圖示。</li>
-          <li>只跳第一、二次，按「不用」兩次或加入完成後不再主動跳出。封面版號同步 v444。</li>
         </ul>
       </li>
     </ul>
@@ -20349,24 +20388,33 @@ function goToCover(){
   window.scrollTo(0,0);
 }
 document.getElementById("btnBackCover").onclick=goToCover;
-/* 加入桌面（v444，boss 要求不要說明、直接問）：
+/* 加入桌面（v444 不要說明、直接問；v447 安裝鍵修好）：
    視窗只剩圖示、「加入桌面嗎？」和「好，加入／先不用」
-   兩顆按鈕，任何情況都不顯示說明文字、不跳選單教學、
-   不顯示狀態訊息。按「好，加入」：
+   兩顆按鈕。按「好，加入」：
    1 正式網頁（同事版 GitHub Pages）且系統安裝視窗
      （beforeinstallprompt，head 已接住）已備好：
-     直接跳系統確認，點確認就加到桌面；
-   2 還沒備好：先等約 4 秒，視窗一備好自動跳出來，
-     等不到就直接關掉視窗，不跳說明；
+     直接跳系統安裝確認，點確認就加到桌面；
+   2 還沒備好（系統要看一陣子才給安裝鍵，筆錄頁面大、
+     載入久，v446 只等 6 秒就放棄、只剩選單文字）：
+     按鈕變「準備中…」等下去（最多約 90 秒），
+     4 秒內備好直接跳安裝；超過 4 秒才備好，系統
+     不接受沒按按鈕就跳（會被擋、安裝鍵還會失效），
+     改成按鈕提醒再按一次「好，加入」，按了就跳；
+     等滿 90 秒還沒備好才出現一行選單位置備援；
    3 不在正式網頁（Muse／LINE 等 App 內嵌畫面，或
      其他網址）：直接用手機預設瀏覽器打開正式網頁
      （帶 #install），新畫面一樣直接問「加入桌面嗎？」；
-   4 iPhone 正式網頁：系統不開放任何網頁自動加入，
-     只出現紅色箭頭指 Safari「分享」圖示，沒有文字。
-   已經從桌面圖示開啟（standalone）不問、不跳。
-   只在第一、二次打開主動跳出：按「不用」下次再跳
-   第二次，跳滿兩次或真的安裝完成後不再主動跳；
-   按了「好，加入」但沒裝成功，下次打開還會跳 */
+   4 iPhone 一樣跳這個問句：蘋果不開放任何網頁直接
+     跳安裝鍵，按「好，加入」出現紅色箭頭＋
+     「按分享圖示 → 加入主畫面」，照著按加入。
+   自動跳問句的時機（Android 正式網頁）：先等系統
+   安裝鍵備好才跳（最多等約 35 秒），這樣按
+   「好，加入」就直接跳安裝；等滿還沒備好照樣問，
+   按了照上面第 2 點等。已經從桌面圖示開啟
+   （standalone）不問、不跳。只在第一、二次打開
+   主動跳出：按「先不用」下次再跳第二次，跳滿兩次
+   或真的安裝完成後不再主動跳；按了「好，加入」
+   但沒裝成功，下次打開還會跳 */
 var installModalBack=document.getElementById("installModalBack");
 var installStandalone=false;
 var installDetectedOS=null;
@@ -20376,6 +20424,8 @@ var installIsIPad=false;
 var installWaitTimer=null;
 var installArrowTimer=null;
 var installYesPending=false; /* 已按「好，加入」，等系統視窗備好 */
+var installYesAt=0; /* 按「好，加入」的時間：4 秒內備好可直接跳安裝 */
+var installAutoWaitStart=0; /* 自動問句開始等安裝鍵的時間 */
 function installHideArrow(){
   if(installArrowTimer){
     clearTimeout(installArrowTimer); installArrowTimer=null;
@@ -20392,8 +20442,31 @@ function closeInstallModal(){
   installClearWait();
   installYesPending=false;
   var yes=document.getElementById("btnInstallYes");
-  if(yes) yes.disabled=false;
+  if(yes){ yes.disabled=false; yes.classList.remove("install-ready"); }
   installModalBack.classList.remove("show");
+}
+function installShowStatus(text){
+  var fb=document.getElementById("installFallback");
+  if(fb){ fb.textContent=text; fb.hidden=false; }
+}
+function installMenuFallbackText(){
+  return /SamsungBrowser/.test(navigator.userAgent||"")
+    ? "按右下角 ≡ → 新增頁面至 → 主畫面"
+    : "按瀏覽器選單 ⋮ → 加入主畫面／安裝應用程式";
+}
+/* 安裝鍵備好了、但離按「好，加入」已超過 4 秒：
+   系統不接受沒按按鈕就跳安裝，提醒再按一次，
+   這次按下去就直接跳系統安裝確認 */
+function installReadyToTap(){
+  installClearWait();
+  installYesPending=false;
+  var yes=document.getElementById("btnInstallYes");
+  if(yes){
+    yes.disabled=false;
+    yes.textContent="好，加入";
+    yes.classList.add("install-ready");
+  }
+  installShowStatus("可以加入了，再按一次「好，加入」");
 }
 function installDetect(){
   var ua=navigator.userAgent||"";
@@ -20424,10 +20497,10 @@ function installOnOfficial(){
       ==="guangde4546-tech.github.io";
   }catch(e){ return false; }
 }
-/* 主動跳出只跳第一、二次（v446 換 V5 重新計算，
-   之前按了沒跳下載鍵的手機這次會再跳出來問） */
-var INSTALL_SEEN_KEY="trafficInstallPromptSeenV5";
-var INSTALL_COUNT_KEY="trafficInstallPromptCountV5";
+/* 主動跳出只跳第一、二次（v447 換 V6 重新計算，
+   之前按了沒跳安裝鍵的手機這次會再跳出來問） */
+var INSTALL_SEEN_KEY="trafficInstallPromptSeenV6";
+var INSTALL_COUNT_KEY="trafficInstallPromptCountV6";
 function installPromptCount(){
   try{
     var n=parseInt(window.localStorage.getItem(
@@ -20463,6 +20536,7 @@ function installShowAsk(){
   var yes=document.getElementById("btnInstallYes");
   yes.textContent="好，加入";
   yes.disabled=false;
+  yes.classList.remove("install-ready");
   document.getElementById("btnInstallNo").textContent="先不用";
   var fb=document.getElementById("installFallback");
   if(fb){ fb.hidden=true; fb.textContent=""; }
@@ -20483,20 +20557,34 @@ function installFirePrompt(){
   installClearWait();
   installYesPending=false;
   var yes=document.getElementById("btnInstallYes");
-  if(yes) yes.disabled=true;
+  if(yes){ yes.disabled=true; yes.classList.remove("install-ready"); }
   var showSystemInstall=promptEvent.prompt.bind(promptEvent);
   var shown;
   try{ shown=showSystemInstall(); }catch(e){ shown=null; }
+  /* 系統擋下安裝視窗（例如離按按鈕太久）：不默默關掉，
+     視窗留著、出現一行選單位置，之後系統再給安裝鍵
+     一樣會提醒再按一次（installYesPending 留著等） */
+  var settled=false;
+  function installFireFailed(){
+    if(settled) return;
+    settled=true;
+    installYesPending=true;
+    installYesAt=0;
+    if(yes){ yes.disabled=false; yes.textContent="好，加入"; }
+    installShowStatus(installMenuFallbackText());
+  }
   var choice=promptEvent.userChoice;
   if(choice && choice.then){
     choice.then(function(result){
+      if(settled) return;
+      settled=true;
       if(result && result.outcome==="accepted")
         markInstallPromptSeen();
       closeInstallModal();
-    }).catch(function(){ closeInstallModal(); });
-  }else if(shown && shown.catch){
-    shown.catch(function(){ closeInstallModal(); });
-  }else closeInstallModal();
+    }).catch(installFireFailed);
+  }
+  if(shown && shown.catch) shown.catch(installFireFailed);
+  if(!choice && !shown) closeInstallModal();
   return true;
 }
 /* 不在正式網頁：用手機預設瀏覽器打開正式網頁（同事版
@@ -20525,11 +20613,14 @@ function installShowIOSArrow(){
   arrow.classList.toggle("ipad",installIsIPad);
   arrow.classList.add("show");
   if(installArrowTimer) clearTimeout(installArrowTimer);
-  installArrowTimer=setTimeout(installHideArrow,15000);
+  installArrowTimer=setTimeout(installHideArrow,20000);
 }
 var installAutoShown=false; /* 本次開啟已自動跳過 */
 function maybeAutoInstallOnOpen(tries){
   if(installAutoShown || installPromptSeen()) return;
+  /* 已進表單（封面隱藏）不跳問句打擾填寫，下次打開再問 */
+  var coverEl=document.getElementById("cover");
+  if(coverEl && coverEl.classList.contains("hidden")) return;
   if((typeof coverStarted!=="undefined" && coverStarted)
       || document.querySelector(".modal-back.show")){
     /* 剛好有別的視窗／轉場擋著：稍後再試，不要這次
@@ -20540,6 +20631,19 @@ function maybeAutoInstallOnOpen(tries){
   }
   installDetect();
   if(installStandalone) return;
+  /* Android 正式網頁：先等系統安裝鍵備好才跳問句，
+     按「好，加入」就直接跳安裝（最多等約 35 秒，
+     系統通常要看一陣子才給安裝鍵）；等滿還沒備好
+     照樣跳問句，按了會繼續等（見 installYes） */
+  if(installDetectedOS==="android" && !installEmbedded
+      && !installInApp && installOnOfficial()
+      && !window.__deferredInstallPrompt){
+    if(!installAutoWaitStart) installAutoWaitStart=Date.now();
+    if(Date.now()-installAutoWaitStart<35000){
+      setTimeout(function(){ maybeAutoInstallOnOpen(tries||0); },1000);
+      return;
+    }
+  }
   if((installEmbedded
         && (installDetectedOS || navigator.maxTouchPoints>0))
       || installInApp
@@ -20554,10 +20658,19 @@ function maybeAutoInstallOnOpen(tries){
 window.__onInstallPromptReady=function(){
   installDetect();
   if(installStandalone || installEmbedded) return;
-  /* 已按「好，加入」在等：系統視窗一備好直接跳出來 */
-  if(installYesPending
-      && installModalBack.classList.contains("show"))
-    installFirePrompt();
+  if(installModalBack.classList.contains("show")){
+    /* 已按「好，加入」在等：4 秒內備好直接跳安裝；
+       超過 4 秒系統不接受沒按按鈕就跳，改提醒
+       再按一次「好，加入」，按了就跳 */
+    if(installYesPending){
+      if(installYesAt && Date.now()-installYesAt<=4000)
+        installFirePrompt();
+      else installReadyToTap();
+    }
+    return;
+  }
+  /* 安裝鍵備好了：自動問句這時跳，按了直接跳安裝 */
+  maybeAutoInstallOnOpen(0);
 };
 /* 手動按「加入桌面」（使用說明選單裡／#install）：
    一樣直接問，不先跳系統視窗、不顯示說明 */
@@ -20582,30 +20695,33 @@ function installYes(){
     installShowIOSArrow();
     return;
   }
-  /* 正式網頁、系統視窗還沒備好：等約 6 秒，備好自動跳
-     （__onInstallPromptReady）。等不到不再默默關掉
-     （v444 就是這樣被回報「沒有下載」）：視窗留著、
-     出現一行選單位置備援，按鈕恢復可再按；
-     之後系統視窗備好、視窗還開著一樣自動跳下載確認 */
+  /* 正式網頁、系統安裝鍵還沒備好：等下去（最多約
+     90 秒，系統通常要看一陣子才給安裝鍵，v446 只等
+     6 秒就放棄、boss 只看到選單文字）。4 秒內備好
+     直接跳安裝；超過 4 秒才備好，提醒再按一次
+     「好，加入」就跳（__onInstallPromptReady）。
+     等滿 90 秒還沒備好才出現一行選單位置備援，
+     視窗留著、按鈕恢復可再按，之後安裝鍵備好
+     一樣會提醒再按一次 */
   installYesPending=true;
+  installYesAt=Date.now();
   var yes=document.getElementById("btnInstallYes");
-  if(yes) yes.disabled=true;
+  if(yes){
+    yes.disabled=true;
+    yes.textContent="準備中…";
+    yes.classList.remove("install-ready");
+  }
+  installShowStatus("正在準備安裝，請稍等一下");
   installClearWait();
   installWaitTimer=setTimeout(function(){
     installWaitTimer=null;
     if(window.__deferredInstallPrompt){
-      installFirePrompt();
+      installReadyToTap();
       return;
     }
-    if(yes) yes.disabled=false;
-    var fb=document.getElementById("installFallback");
-    if(fb){
-      fb.textContent=/SamsungBrowser/.test(navigator.userAgent||"")
-        ? "按右下角 ≡ → 新增頁面至 → 主畫面"
-        : "按瀏覽器選單 ⋮ → 加入主畫面／安裝應用程式";
-      fb.hidden=false;
-    }
-  },6000);
+    if(yes){ yes.disabled=false; yes.textContent="好，加入"; }
+    installShowStatus(installMenuFallbackText());
+  },90000);
 }
 /* 「加入桌面」在使用說明選單裡：點了先關使用說明、
    直接問「加入桌面嗎？」，不疊兩層視窗 */
