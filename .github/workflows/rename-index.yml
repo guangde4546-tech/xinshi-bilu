@@ -31,8 +31,9 @@ jobs:
               elif im.width >= 192: score += 10
               print('candidate', im.size, score, ctx[-100:].replace(chr(10), ' '))
               cands.append((score, im.width, im.convert('RGBA')))
+          cands = [c for c in cands if c[1] >= 512]
           cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
-          assert cands and cands[0][1] >= 192, 'no icon candidate'
+          assert cands, 'no icon candidate'
           best = cands[0][2]
           print('chosen icon', best.size)
           os.makedirs('assets', exist_ok=True)
