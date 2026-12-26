@@ -1,7 +1,7 @@
 name: Root PWA v446
 on:
   workflow_run:
-    workflows: ["Rename form to index.html"]
+    workflows: ["Rename to index"]
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -16,12 +16,12 @@ jobs:
           ref: main
       - name: Create root PWA files
         run: |
-          cp assets/icon-192.png icon-192.png
-          cp assets/icon-512.png icon-512.png
+          cp assets/home-icon-497-v340-192.png icon-192.png
+          cp assets/home-icon-497-v340-512.png icon-512.png
           printf '%s\n' '{' '  "name": "心識筆錄 v446",' '  "short_name": "心識筆錄",' '  "description": "交通事故談話紀錄表互動表單 v446",' '  "id": "./",' '  "start_url": "./",' '  "scope": "./",' '  "display": "standalone",' '  "orientation": "portrait",' '  "background_color": "#f4f6f8",' '  "theme_color": "#f4f6f8",' '  "lang": "zh-TW",' '  "icons": [' '    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},' '    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}' '  ]' '}' > manifest.json
-          sed -i 's/v445/v446/g' sw.js assets/manifest.json
+          sed -i 's/v445/v446/g' sw.js assets/manifest-497-v445.webmanifest
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add manifest.json icon-192.png icon-512.png sw.js assets/manifest.json
+          git add manifest.json icon-192.png icon-512.png sw.js assets/manifest-497-v445.webmanifest
           git diff --cached --quiet || git commit -m "Add root PWA files for v446"
           git push
