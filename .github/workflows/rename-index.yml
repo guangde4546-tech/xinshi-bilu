@@ -9,9 +9,41 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
-            git mv jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
+            git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
+            pip install -q pillow
+            python3 - <<'PY'
+          import re, base64, io, json, os
+          from PIL import Image
+          s = open('index.html', encoding='utf-8', errors='ignore').read()
+          cands = []
+          for m in re.finditer(r'data:image/(?:png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', s):
+              try:
+                  raw = base64.b64decode(m.group(1))
+                  im = Image.open(io.BytesIO(raw)); im.load()
+              except Exception:
+                  continue
+              ctx = s[max(0, m.start()-500):m.start()].lower()
+              score = 0
+              for k, w in [('497', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
+                  if k in ctx: score += w
+              if im.width == im.height: score += 30
+              if im.width >= 512: score += 20
+              elif im.width >= 192: score += 10
+              print('candidate', im.size, score, ctx[-100:].replace(chr(10), ' '))
+              cands.append((score, im.width, im.convert('RGBA')))
+          cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
+          assert cands and cands[0][1] >= 192, 'no icon candidate'
+          best = cands[0][2]
+          print('chosen icon', best.size)
+          os.makedirs('assets', exist_ok=True)
+          for n in (512, 192):
+              best.resize((n, n), Image.LANCZOS).save(f'assets/home-icon-497-v340-{n}.png')
+          manifest = {"name": "談話紀錄表", "short_name": "筆錄", "start_url": "../", "scope": "../", "display": "standalone", "icons": [{"src": "home-icon-497-v340-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "home-icon-497-v340-512.png", "sizes": "512x512", "type": "image/png"}]}
+          open('assets/manifest-497-v445.webmanifest', 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False))
+          PY
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Rename form to index.html"
+            git add index.html assets
+            git commit -m "Rename form to index.html and add v445 manifest icons"
             git push
           fi
