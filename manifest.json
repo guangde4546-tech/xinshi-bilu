@@ -1,1 +1,1 @@
-{"name":"談話紀錄表","short_name":"談話紀錄表","start_url":".","scope":".","display":"standalone","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{"name":"新市筆錄","short_name":"新市筆錄","start_url":".","scope":".","display":"standalone","icons":[{"src":"assets/icon-192-v445.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"assets/icon-512-v445.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}],"theme_color":"#0f2a4a","background_color":"#0f2a4a"}
