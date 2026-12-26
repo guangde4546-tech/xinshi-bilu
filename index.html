@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v451">
+<meta name="app-version" content="v452">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,13 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v452 同步同事版注意（boss 要求雲端清單「改人員」
+     按鈕移到每筆卡片下方、盡量不要斷句）：只改
+     index.html，manifest／圖示／sw.js 不用動。每筆
+     文字改用滿寬，檔名／處理人員／詢問人／時間地點／
+     上傳資訊都以完整詞組為單位換行（詢問人、公里數、
+     還剩天數、檔名同步中、已審查標籤不拆開），
+     「改人員」改成卡片下方整排按鈕，功能不變。
      v451 同步同事版注意（boss 要求表格右上角詢問人
      永遠空白）：只改 index.html，manifest／圖示／
      sw.js 不用動。預覽／PDF／圖片／列印的當事人表
@@ -2319,7 +2326,10 @@ html[data-theme="dusk"] .cover-clouds{
 }
 /* 雲端筆錄清單：封面右上「雲端檔案」點開、不用另外打密碼，每個人可看可開、
    沒有刪除按鈕；卡片近全高，清單中間捲動，檔名長自動斷行。
-   緊湊版：標題／說明／每筆字級與間距縮小，一頁看更多筆 */
+   緊湊版：標題／說明／每筆字級與間距縮小，一頁看更多筆。
+   v452：每筆「改人員」移到卡片下方整排，文字用滿寬；
+   盡量不要斷句——keep-all 讓中文只在標點／詞組之間換行，
+   詞組再用 .nb 包住不拆開（詢問人、公里數、還剩天數等） */
 #cloudBack,#statsBack,#feedbackBack{padding:10px 10px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .cloud-card{display:flex;flex-direction:column;width:100%;
   max-width:min(640px,100%);height:100%;max-height:100%;overflow:hidden;
@@ -2329,29 +2339,33 @@ html[data-theme="dusk"] .cover-clouds{
   font-weight:600;line-height:1.45}
 .cloud-list{flex:1 1 0;min-height:0;overflow-y:auto;
   -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.cloud-item{display:flex;align-items:center;gap:8px;width:100%;
+.cloud-item{display:flex;flex-direction:column;align-items:stretch;
+  gap:7px;width:100%;
   min-width:0;padding:8px 10px;margin-bottom:6px;border:1.5px solid var(--line);
   border-radius:10px;background:var(--card);color:var(--ink);
   text-decoration:none;text-align:left}
 .cloud-item:active{filter:brightness(.92)}
 .cloud-item-main{flex:1 1 auto;min-width:0}
 .cloud-item-name{display:block;font-size:14.5px;font-weight:800;
-  line-height:1.35;overflow-wrap:anywhere}
+  line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
 .cloud-item-meta{display:block;margin-top:2px;color:var(--muted);
-  font-size:12px;font-weight:700;line-height:1.35}
+  font-size:12px;font-weight:700;line-height:1.35;
+  word-break:keep-all;overflow-wrap:break-word}
 .cloud-item-arrow{flex:0 0 auto;font-size:18px;line-height:1;color:var(--muted)}
-.cloud-item-link{flex:1 1 auto;min-width:0;display:flex;align-items:center;
-  gap:8px;color:inherit;text-decoration:none}
-.cloud-edit-btn{flex:0 0 auto;min-height:42px;padding:6px 11px;
+.cloud-item-link{flex:1 1 auto;min-width:0;width:100%;display:flex;
+  align-items:center;gap:8px;color:inherit;text-decoration:none}
+/* 改人員在卡片下方整排（v452）：不再擠右邊文字寬度 */
+.cloud-edit-btn{width:100%;min-height:38px;padding:6px 11px;
   border:1.5px solid var(--accent);border-radius:9px;
   background:var(--accent-soft);color:var(--accent);
   font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap}
 .cloud-edit-btn:active{filter:brightness(.92)}
 .cloud-item-hash{display:block;margin-top:3px;font-size:11.5px;
-  font-weight:800;line-height:1.35;color:var(--muted)}
+  font-weight:800;line-height:1.35;color:var(--muted);
+  word-break:keep-all;overflow-wrap:break-word}
 .cloud-item-hash .hash-chip{display:inline-block;max-width:100%;
   padding:1px 6px;border-radius:99px;background:var(--accent-soft);
-  color:var(--accent);text-align:center;overflow-wrap:break-word}
+  color:var(--accent);text-align:center;white-space:nowrap}
 .cloud-item-hash .hash-chip.is-ok{background:var(--ok-soft);
   color:var(--ok)}
 .cloud-item-hash .hash-chip.is-bad{background:var(--zebra-red-soft);
@@ -2361,10 +2375,12 @@ html[data-theme="dusk"] .cover-clouds{
 .cloud-item-hash .hash-chip.is-none{background:transparent;
   border:1px solid var(--line);color:var(--muted)}
 .cloud-status{margin:0 0 4px;color:var(--muted);font-size:13px;
-  font-weight:700;line-height:1.5}
+  font-weight:700;line-height:1.5;
+  word-break:keep-all;overflow-wrap:break-word}
 .cloud-status.is-error{color:var(--danger)}
 .cloud-verify-status{margin:0 0 8px;color:var(--muted);font-size:13px;
-  font-weight:700;line-height:1.5}
+  font-weight:700;line-height:1.5;
+  word-break:keep-all;overflow-wrap:break-word}
 .cloud-verify-status.is-error{color:var(--danger)}
 .cloud-verify-status.is-ok{color:var(--ok)}
 .cloud-verify-status:empty{display:none}
@@ -2548,7 +2564,8 @@ html[data-theme="dusk"] .cover-clouds{
   box-shadow:inset 0 0 0 1.5px var(--zebra-red)}
 .stats-sync-modes button:disabled{opacity:.55}
 .cloud-item-sync{display:block;margin-top:2px;color:var(--muted);
-  font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+  font-size:12px;font-weight:700;line-height:1.4;
+  word-break:keep-all;overflow-wrap:break-word}
 .cloud-item-sync b{color:var(--ink)}
 .stats-row .stats-file{display:block;margin-top:2px;color:var(--muted);
   font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
@@ -4227,7 +4244,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v451</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v452</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5070,7 +5087,14 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v451</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v452</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <p class="cl-brief"><span class="nb">改人員移到下方</span><span class="nb">雲端清單不斷句</span>。</p>
+        <ul class="cl-detail">
+          <li>雲端筆錄清單每筆的「改人員」按鈕從右邊移到卡片下方整排，文字改用滿寬，不再被按鈕擠窄。檔名、處理人員、詢問人、事故時間地點、上傳與還剩天數、防竄改編號與審查標籤都以完整詞組為單位換行，盡量不要斷句（詢問人、公里數、還剩約幾天移垃圾桶、檔名同步中、已審查・未竄改都不拆開）。改人員功能不變，一樣不用密碼。封面版號同步 v452。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v451</span><span class="changelog-date">2026/12/26</span></div>
         <p class="cl-brief"><span class="nb">表格詢問人</span><span class="nb">永遠留空白</span>。</p>
         <ul class="cl-detail">
           <li>表格右上角「詢問人」永遠空白：預覽、PDF、圖片、列印都不再印開始前點選的姓名，當事人表右上角與傷者筆錄詢問人欄都只留空白線，印出來再親簽。開始前選詢問人照舊，統計、雲端清單與雲端檔名還是記這一位，分享處理人員也照舊先勾這一位。封面版號同步 v451。</li>
@@ -5081,15 +5105,6 @@ html.xmas-on .xmas-sleigh{display:block}
         <p class="cl-brief"><span class="nb">按加入有反應</span><span class="nb">跳瀏覽器加入桌面</span>。</p>
         <ul class="cl-detail">
           <li>加入桌面按「好，加入」沒反應修好：在 App 裡開的瀏覽器分頁（右上角 ⋮、沒有右下角 ≡）系統不給安裝鍵，之前按了只出現一行步驟、再按完全沒變化。現在按「好，加入」會直接跳到手機預設瀏覽器的完整畫面，再按一次「好，加入」就跳系統安裝確認；跳不過去或等不到安裝鍵時，會先檢查是否已經加入桌面，已加入會明講舊圖示要先解除安裝再重新加入、名稱才會變「新市筆錄」，沒加入就出現選單步驟、按鈕變「照步驟加入」，再按關閉視窗並出現紅色箭頭指選單位置，每按一次都有反應。封面版號同步 v450。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v449</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">改人員先存好</span><span class="nb">標題顏色分明</span><span class="nb">桌面改新市筆錄</span>。</p>
-        <ul class="cl-detail">
-          <li>更改處理人員／詢問人按「確定存檔」一直沒成功、還是舊的修好：存檔送後端的配對欄位改對（舊處理人員＋舊版去重鍵，後端才找得到那一筆）；新人員按存檔當下先存下來，後端沒確認全部同步前，重新整理、15 秒同步、重開選單都以新人員為準、不再變回舊的，開啟雲端檔案／統計自動再送後端同步；後端同步待完成時畫面會明講，同步完成前其他手機看到的仍是後端那份。</li>
-          <li>桌面名稱改「新市筆錄」：加入桌面顯示新市筆錄；已經裝好的舊圖示要移除後重新加入，名稱才會變。</li>
-          <li>上面標題顏色分明：標題與上方兩顆切換鍵，處理人員藍色、詢問人紅色，跟下方名單已選取的藍／紅同色，一眼分得出正在改哪一種。封面版號同步 v449。</li>
         </ul>
       </li>
     </ul>
@@ -17335,7 +17350,57 @@ function uploadPdfToCloud(blob,candidates,statsEvent){
     return res;
   });
 }
-function cloudFileMeta(f){
+/* 雲端清單不要斷句（v452）：每一小段都是完整詞組，
+   用 .nb 包住不拆開，換行只落在詞組之間；
+   「・」貼在前一段尾巴，不會掉到下一行開頭。
+   units 是陣列的陣列：外層以「・」相連，
+   內層是同一段裡可分開換行的小詞組（姓名、檔名段落） */
+function cloudLineHtml(units){
+  return units.filter(function(u){return u && u.length;})
+    .map(function(pieces,ui,all){
+      return pieces.map(function(p,pi){
+        var suffix=(pi===pieces.length-1 && ui<all.length-1)
+          ? "・" : "";
+        return '<span class="nb">'+p+suffix+'</span>';
+      }).join(" ");
+    }).join("");
+}
+/* 檔名以括號段落／詞組為單位換行（v452）：
+   （詢問人吳宗珉）不拆、（國道1號南向 314公里）
+   在空格處分段、.pdf 貼回前一段不單獨掉行 */
+function cloudNameHtml(name){
+  var s=String(name||"（未命名）");
+  var chunks=s.match(/（[^）]*）|[^（）\s]+/g)||[s];
+  var pieces=[];
+  chunks.forEach(function(chunk){
+    if(chunk.charAt(0)==="（" && chunk.length>2){
+      var inner=chunk.slice(1,-1).split(/\s+/)
+        .filter(function(x){return x;});
+      var parts=[];
+      inner.forEach(function(part){
+        part.split("、").forEach(function(n,i,arr){
+          if(n) parts.push(n+(i<arr.length-1 ? "、" : ""));
+        });
+      });
+      if(parts.length>1){
+        parts.forEach(function(part,i){
+          pieces.push((i===0 ? "（" : "")+part
+            +(i===parts.length-1 ? "）" : ""));
+        });
+        return;
+      }
+    }
+    if(chunk.charAt(0)==="." && pieces.length){
+      pieces[pieces.length-1]+=chunk;
+      return;
+    }
+    pieces.push(chunk);
+  });
+  return pieces.map(function(p){
+    return '<span class="nb">'+esc(p)+'</span>';
+  }).join(" ");
+}
+function cloudFileMetaUnits(f){
   var parts=[];
   var d=f.createdAt ? new Date(f.createdAt) : null;
   if(d && !isNaN(d.getTime())){
@@ -17343,13 +17408,13 @@ function cloudFileMeta(f){
       +" "+pad(d.getHours())+":"+pad(d.getMinutes())+" 上傳");
     var leftMs=d.getTime()+15*24*60*60*1000-Date.now();
     parts.push(leftMs>0
-      ? "還剩約 "+Math.max(1,Math.ceil(leftMs/(24*60*60*1000)))+" 天移垃圾桶"
+      ? "還剩約"+Math.max(1,Math.ceil(leftMs/(24*60*60*1000)))+"天移垃圾桶"
       : "即將移入垃圾桶");
   }
   if(f.size) parts.push(f.size>=1048576
     ? (f.size/1048576).toFixed(1)+" MB"
     : Math.max(1,Math.round(f.size/1024))+" KB");
-  return parts.join("・");
+  return parts.map(function(p){return [esc(p)];});
 }
 var cloudListBusy=false,cloudLoadPromise=null;
 function setCloudVerifyStatus(text,isError,isOk){
@@ -17403,17 +17468,17 @@ function renderCloudList(files){
             f.name||"")]
         || cloudVerifyState["hash|"+hash]) : null;
     var chip=!hash
-      ? '<span class="hash-chip is-none">舊檔<wbr>無編號</span>'
+      ? '<span class="hash-chip is-none">舊檔無編號</span>'
       : vState && vState.state==="ok"
-        ? '<span class="hash-chip is-ok">已審查・<wbr>未竄改</span>'
+        ? '<span class="hash-chip is-ok">已審查・未竄改</span>'
         : vState && vState.state==="bad"
-          ? '<span class="hash-chip is-bad">已審查<wbr>有變更</span>'
+          ? '<span class="hash-chip is-bad">已審查有變更</span>'
           : vState && vState.state==="busy"
             ? '<span class="hash-chip is-busy">審查中…</span>'
             : '<span class="hash-chip">待審查</span>';
     var hashLine=hash
-      ? '<span class="cloud-item-hash">防竄改編號 '
-        +esc(hash.slice(0,8).toUpperCase())+' '+chip+'</span>'
+      ? '<span class="cloud-item-hash"><span class="nb">防竄改編號 '
+        +esc(hash.slice(0,8).toUpperCase())+'</span> '+chip+'</span>'
       : '<span class="cloud-item-hash">'+chip+'</span>';
     /* 全部同步（v440）：有後端紀錄就顯示後端那份處理人員／
        詢問人／事故時間地點，檔名也照後端組；雲端實際檔名
@@ -17438,23 +17503,35 @@ function renderCloudList(files){
         : cloudDisplayName(f.name);
     var namePending=backendRow && displayName!==f.name
       && displayName!==cloudDisplayName(f.name);
-    var whenPlace=backendRow
-      ? [backendRow.accidentTime,backendRow.accidentPlace]
-          .filter(function(x){
-            return x && x!=="時間未填" && x!=="地點未填";
-          }).join("・")
-      : "";
-    var syncLine='<span class="cloud-item-sync">處理人員：<b>'
-      +esc(officer||"處理人員未填")+'</b>・詢問人：<b>'
-      +esc(asker||"未填")+'</b>'
-      +(whenPlace ? '・'+esc(whenPlace) : '')
-      +(namePending ? '・檔名同步中' : '')+'</span>';
+    /* 不要斷句（v452）：處理人員每位姓名、詢問人、
+       事故時間、事故地點、檔名同步中各是完整詞組，
+       換行只落在詞組之間 */
+    var officerPieces=String(officer||"處理人員未填").split("、")
+      .filter(function(x){return x;})
+      .map(function(n,i,arr){
+        return (i===0 ? "處理人員：" : "")+"<b>"+esc(n)
+          +(i<arr.length-1 ? "、" : "")+"</b>";
+      });
+    var syncUnits=[officerPieces,
+      ["詢問人：<b>"+esc(asker||"未填")+"</b>"]];
+    if(backendRow && backendRow.accidentTime
+        && backendRow.accidentTime!=="時間未填")
+      syncUnits.push([esc(backendRow.accidentTime)]);
+    if(backendRow && backendRow.accidentPlace
+        && backendRow.accidentPlace!=="地點未填")
+      syncUnits.push(String(backendRow.accidentPlace)
+        .split(/\s+/).filter(function(x){return x;})
+        .map(function(x){return esc(x);}));
+    if(namePending) syncUnits.push(["檔名同步中"]);
+    var syncLine='<span class="cloud-item-sync">'
+      +cloudLineHtml(syncUnits)+'</span>';
     return '<div class="cloud-item">'
       +'<a class="cloud-item-link" href="'+esc(safe)+'" target="_blank" rel="noopener">'
       +'<span class="cloud-item-main">'
-      +'<span class="cloud-item-name">'+esc(displayName||"（未命名）")+'</span>'
+      +'<span class="cloud-item-name">'+cloudNameHtml(displayName)+'</span>'
       +syncLine
-      +'<span class="cloud-item-meta">'+esc(cloudFileMeta(f))+'</span>'
+      +'<span class="cloud-item-meta">'
+      +cloudLineHtml(cloudFileMetaUnits(f))+'</span>'
       +hashLine
       +'</span><span class="cloud-item-arrow" aria-hidden="true">›</span></a>'
       +'<button type="button" class="cloud-edit-btn" data-cloud-edit="'+idx+'"'
