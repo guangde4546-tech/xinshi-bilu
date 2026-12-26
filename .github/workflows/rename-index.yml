@@ -39,12 +39,12 @@ jobs:
           os.makedirs('assets', exist_ok=True)
           for n in (512, 192):
               best.resize((n, n), Image.LANCZOS).save(f'assets/home-icon-497-v340-{n}.png')
-          manifest = {"name": "新市筆錄", "short_name": "筆錄", "start_url": "../", "scope": "../", "display": "standalone", "icons": [{"src": "home-icon-497-v340-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "home-icon-497-v340-512.png", "sizes": "512x512", "type": "image/png"}]}
+          manifest = {"name": "新市筆錄", "short_name": "新市筆錄", "start_url": "../", "scope": "../", "display": "standalone", "icons": [{"src": "home-icon-497-v340-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "home-icon-497-v340-512.png", "sizes": "512x512", "type": "image/png"}]}
           open('assets/manifest-497-v445.webmanifest', 'w', encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False))
           PY
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add index.html assets
-            git commit -m "Rename form to index.html and add v445 manifest icons"
+            git commit -m "Rename form to index.html and add v450 manifest icons"
             git push
           fi
