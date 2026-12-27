@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v473">
+<meta name="app-version" content="v474">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,16 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v474 同步同事版注意（boss 要求親閱簽名頁三格
+     標題字體再小一點）：只改 index.html，manifest／
+     圖示／sw.js 不用動，後端不用改。當事人親閱簽名頁
+     三格標題由 clamp 28px／7.8vw／36px 再縮小為
+     clamp 24px／6.6vw／31px，格高 96→88px；灰字
+     clamp 16px／4.4vw／19px 不動、仍小於標題。
+     最長標題與灰字一行完整不切字，三格加下方導覽
+     一頁完整露出不用捲。「正確無誤簽名」藍框深底與
+     灰字「（外出版逕行電子簽名）」照舊。傷者簽名頁
+     與結束詢問頁字級不動。封面版號 v474。
      v473 同步同事版注意（boss 截圖回報 v472 三格字體太大了）：
      只改 index.html，manifest／圖示／sw.js 不用動，
      後端不用改。當事人親閱簽名頁三格標題由
@@ -1386,15 +1396,16 @@ h1.step-title{font-size:clamp(21px,5.4vw,28px);line-height:1.26;margin:5px 0 3px
 .sign-actions .btn-end.primary small.print-note{color:#e8e8e8;opacity:.88}
 .sign-actions .btn-end.secondary{border-color:var(--accent);color:var(--accent)}
 /* 當事人親閱簽名三格（v472 放大約 2 倍、v473 boss 截圖說太大了
-   縮回中間大小）：標題 clamp 28px／7.8vw／36px（原版
-   clamp 22px／5.8vw／27px 仍大一截，最長「不簽名直接結束」
-   7 字一行完整不切字，字體較寬手機也留邊距），格高 96px；
-   灰字 clamp 16px／4.4vw／19px 小於標題，最長
-   「（電腦版直接列印出來簽名）」一行完整。三格加下方導覽
-   一頁完整露出不用捲。只套當事人親閱頁，傷者簽名／
-   結束詢問字級不動 */
-.sign-actions.sign-review-actions .btn-end{min-height:96px;padding:13px 10px;
-  font-size:clamp(28px,7.8vw,36px);line-height:1.25;white-space:nowrap}
+   縮回中間大小、v474 boss 要求標題字體再小一點）：標題
+   clamp 24px／6.6vw／31px（比 v473 的 28px／7.8vw／36px
+   小一截、仍比原版 22px／5.8vw／27px 略大，最長
+   「不簽名直接結束」7 字一行完整不切字，字體較寬手機也
+   留邊距），格高 88px；灰字 clamp 16px／4.4vw／19px
+   不動、小於標題，最長「（電腦版直接列印出來簽名）」
+   一行完整。三格加下方導覽一頁完整露出不用捲。只套
+   當事人親閱頁，傷者簽名／結束詢問字級不動 */
+.sign-actions.sign-review-actions .btn-end{min-height:88px;padding:12px 10px;
+  font-size:clamp(24px,6.6vw,31px);line-height:1.25;white-space:nowrap}
 .sign-actions.sign-review-actions .btn-end small{margin-top:6px;
   font-size:clamp(16px,4.4vw,19px);line-height:1.3;white-space:nowrap}
 /* 簽名處「不簽名直接結束」：手機／電腦都顯示，按下跳預覽最下方
@@ -4897,7 +4908,7 @@ html.ny-on .ny-greet{display:flex}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v473</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v474</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5766,8 +5777,15 @@ html.ny-on .ny-greet{display:flex}
       </div>
     </div>
     <ul class="changelog-list">
-            <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v473</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+      <li class="changelog-item is-latest">
+        <div class="changelog-head"><span class="changelog-ver">v474</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <p class="cl-brief"><span class="nb">親閱簽名三格標題</span><span class="nb">字體再小一點</span>。</p>
+        <ul class="cl-detail">
+          <li>當事人親閱簽名頁開啟預覽表格／正確無誤簽名／不簽名直接結束三格標題字體再小一點，格高同步收小；灰字大小不動、仍不比標題大，最長標題與灰字一行完整不切字，三格加下方上一題／回問題選單／下一題一頁完整露出不用捲。「正確無誤簽名」藍框深底與灰字「（外出版逕行電子簽名）」照舊。封面版號同步 v474。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v473</span><span class="changelog-date">2026/12/27</span></div>
         <p class="cl-brief"><span class="nb">親閱簽名三格字體縮小</span><span class="nb">三格一頁完整露出</span>。</p>
         <ul class="cl-detail">
           <li>當事人親閱簽名頁三格字體太大了，縮回比原版大、比 v472 小一截的中間大小，格高同步收小，灰字同步縮小但不比標題大；三格加下方上一題／回問題選單／下一題一頁完整露出不用捲，最長標題與灰字一行完整不切字。「正確無誤簽名」藍框深底與灰字「（外出版逕行電子簽名）」照舊。封面版號同步 v473。</li>
@@ -5778,15 +5796,6 @@ html.ny-on .ny-greet{display:flex}
         <p class="cl-brief"><span class="nb">親閱簽名三格字體放大</span><span class="nb">正確無誤不再紅色</span>。</p>
         <ul class="cl-detail">
           <li>當事人親閱簽名頁「正確無誤簽名」下方加灰字「（外出版逕行電子簽名）」，該格改與上下兩格同款藍框深底、不再紅色；開啟預覽表格／正確無誤簽名／不簽名直接結束三格標題字體放大約 2 倍，灰字同步放大但不比標題大，最長標題與灰字都一行完整不切字。封面版號同步 v472。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v471</span><span class="changelog-date">2026/12/27</span></div>
-        <p class="cl-brief"><span class="nb">預設範本改完按確定</span><span class="nb">儲存並同步同事</span>。</p>
-        <ul class="cl-detail">
-          <li>開發者在範本導入設定修改預設／服務區範本，按「確定」後儲存到雲端並同步同事，不再只在本次開啟有效；同事重新整理或切回頁面後自動套用新版範本。儲存成功會跳「已儲存並同步同事」，失敗會明講還沒同步成功、再按一次確定重送。個人範本照舊只存自己手機。封面版號同步 v471。</li>
-        </ul>
-      </li>
         </ul>
       </li>
     </ul>
