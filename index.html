@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v460">
+<meta name="app-version" content="v461">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,24 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v461 同步同事版注意（boss 實測有同事上傳的
+     PDF 問題十一題目第二行掉出框外、壓到答行，
+     其他同事正常）：只改 index.html，manifest／
+     圖示／sw.js 不用動。原因不是同事操作錯：那支
+     手機字體較寬，問題十一第一行原本塞到最滿
+     （44 字），匯出轉圖重新排版時多折一行，題目
+     框高度又是照預覽量到的固定值寫死，多出的
+     一行就溢出框外壓到答行。修法三層：問題十一
+     斷行提前到「出廠年月、」後，兩行字數平均
+     （33／34 字）留足餘裕；匯出複製體不再寫死
+     文字容器高度，字體較寬或放大時框跟著長高、
+     整頁預留高度接住再裁白邊，不重疊不切底部；
+     答行／表頭／個人
+     資料格在複製體改可換行，真的塞不下就換行
+     顯示，不被切掉也不壓到下一行。已用放大
+     字體模擬匯出驗證不重疊。舊的跑版 PDF 不會
+     自己變好，該同事更新到 v461 後重新分享
+     上傳一份新的即可。
      v460 同步同事版注意（boss 實測在 Muse 裡點
      「好，加入」變黑畫面、網址列顯示 intent://）：
      只改 index.html，manifest／圖示／sw.js 不用動。
@@ -4378,7 +4396,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v460</p><p class="cover-credit-date">更新日期：2026/12/26</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v461</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5226,7 +5244,14 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v460</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/26</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v461</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <p class="cl-brief"><span class="nb">修匯出 PDF</span><span class="nb">題目壓到答行</span>。</p>
+        <ul class="cl-detail">
+          <li>修有同事上傳的 PDF 問題十一題目第二行掉出框外、壓到答行：那支手機字體較寬，問題十一第一行原本塞到最滿，匯出轉圖重新排版多折一行，題目框高度又寫死，多出的一行就溢出重疊。現在問題十一斷行提前、兩行字數平均留足餘裕；匯出時題目框與答行高度改跟著文字長高，整頁預留高度接住、轉完裁掉白邊，底部簽名列不被切；答行、表頭與個人資料格塞不下改自動換行，不切字不重疊。字體放大也已模擬匯出驗證正常。舊的跑版 PDF 請更新後重新分享上傳一份新的。封面版號同步 v461。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v460</span><span class="changelog-date">2026/12/26</span></div>
         <p class="cl-brief"><span class="nb">加入桌面</span><span class="nb">不再變黑畫面</span>。</p>
         <ul class="cl-detail">
           <li>修在 Muse 裡點「好，加入」變黑畫面：內嵌畫面不再用 intent 跳轉（會被 App 攔下、只剩黑畫面），改開正式網頁（帶 #install），新畫面一樣直接問「加入桌面嗎？」，再按一次「好，加入」跳系統確認加入。在瀏覽器分頁裡加入桌面照舊。封面版號同步 v460。</li>
@@ -5237,13 +5262,6 @@ html.xmas-on .xmas-sleigh{display:block}
         <p class="cl-brief"><span class="nb">開發者留言牆</span><span class="nb">移到最上方</span>。</p>
         <ul class="cl-detail">
           <li>開發者模式點「評分及建議」改成留言牆在最上方，公開與不公開留言一進來就看得到、每則下方可回覆，給星星留言表單移到留言牆下方；讀取中、讀取失敗與真的沒有留言分開顯示。解鎖前抓的公開清單不會再蓋掉解鎖後抓的開發者清單，進入開發者選單也會重新抓一次新留言提醒。封面版號同步 v459。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v458</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">處理人員跟詢問人</span><span class="nb">可以選同一位</span>。</p>
-        <ul class="cl-detail">
-          <li>改人員選單修正：同一位可以同時選為處理人員跟詢問人。以前已選處理人員的人切到詢問人再點會被取消、選不上去；現在依目前模式分開選，處理人員模式只加／取消處理人員、詢問人模式只加／取消詢問人，同一位兩種都選時藍紅各半，取消其中一種不影響另一種，手動輸入同名也一樣。選好按「確定存檔」後後端與雲端全部同步照舊。封面版號同步 v458。</li>
         </ul>
       </li>
     </ul>
@@ -13632,9 +13650,15 @@ var SHEET_Q={
 /* 問題二、十、十一、十三題目較長：兩行排版，在完整詞組處斷行
    （不斷在詞中間：問題十括號句整段放第二行、不斷「傷勢」，
    問題十一不斷「有無」），字級與其他問題一致；
-   十四自然換兩行維持不指定 */
+   十四自然換兩行維持不指定。
+   問題十一斷行在「出廠年月、」後（v461）：以前斷在「紀錄卡？」
+   後，第一行 44 字塞到最滿（約 193.6mm＞可用寬約 192.4mm），
+   字體較寬的手機匯出轉圖時多折一行、溢出題目框壓到答行
+   （同事實機上傳 PDF 回報，其他同事字體較窄剛好塞下才正常）。
+   改斷行後兩行 33／34 字平均分配，兩行都留足餘裕，
+   字體放大或換字體也不會多折一行 */
 var SHEET_Q_BREAK_AFTER={2:"手持式行動電話、",10:"人員受傷？",
-  11:"紀錄卡？",13:"標繪車輛位置）？"};
+  11:"出廠年月、",13:"標繪車輛位置）？"};
 function qbox(q){
   var text=SHEET_Q[q], html=esc(text), marker=SHEET_Q_BREAK_AFTER[q];
   if(marker){
@@ -16515,6 +16539,13 @@ function cloneSheetForExport(sheet){
     var cs=getComputedStyle(src[i]);
     var tag=(src[i].tagName||"").toUpperCase();
     var isCell=(tag==="TD"||tag==="TH"||tag==="COL");
+    var cls=(src[i].classList||[]);
+    var hasCls=function(name){ return cls.contains && cls.contains(name); };
+    /* 只有固定尺寸的圖形／簽名槽保留寫死高度（勾選框、簽名線、
+       簽名圖）：這些高度不是文字排版決定的，照量測值畫才不變形 */
+    var keepHeight=hasCls("cb")||hasCls("sign-slot")
+      ||hasCls("inj-sign-slot")||hasCls("sign-img")
+      ||hasCls("inj-sign-img");
     for(var j=0;j<EXPORT_STYLE_PROPS.length;j++){
       var prop=EXPORT_STYLE_PROPS[j];
       /* 表格格子與欄不複製計算寬高：欄寬照 colgroup 百分比、
@@ -16523,8 +16554,43 @@ function cloneSheetForExport(sheet){
          寬高交換，個人資料表右邊電話號碼被擠出頁面切掉） */
       if(isCell && /^(width|height|min-width|min-height|max-width|max-height)$/.test(prop))
         continue;
+      /* 文字容器不寫死高度（v461，同事上傳 PDF 跑版回報）：
+         foreignObject 重新排版時，字體較寬／被瀏覽器放大
+         的手機可能多折一行；高度照預覽量測值寫死，多出的
+         一行就溢出框外壓到下一行（問題十一題目第二行掉出
+         框外壓答行）。高度改由複製體自己的排版決定：框跟著
+         文字長高，下方 spacer／敘述區（flex 伸縮）吸收，
+         整頁高度不變、不重疊。min-height 照舊保留（答行、
+         敘述區、空白區的最小高），tr 列高保留（表格列高
+         本來就是最小高，內容較高會自己長） */
+      if((prop==="height"||prop==="max-height")
+          && !keepHeight && tag!=="TR")
+        continue;
       var val=cs.getPropertyValue(prop);
       if(val) dst[i].style.setProperty(prop,val);
+    }
+    /* 單行列在複製體改可換行（v461 保險）：答行、表頭標題、
+       當事人列、簽名列、個人資料值格原本 nowrap 靠量測縮字
+       塞一行；複製體字體若比預覽寬一點，nowrap 會溢出右緣
+       被切掉或壓到旁邊。改可換行後，正常字體一樣一行
+       （量測已縮到塞得下，不會自己換行），真的塞不下才
+       換到下一行、容器跟著長高（見上），不切字不重疊 */
+    if(hasCls("aline")){
+      dst[i].style.setProperty("white-space","normal");
+      dst[i].style.setProperty("overflow","visible");
+      if(!hasCls("cont")){
+        /* 換出的續行對齊「答：」冒號後方 17mm（同非 fit-one
+           答行的懸掛縮排），不與「答：」同開頭 */
+        dst[i].style.setProperty("padding-left","17mm");
+        dst[i].style.setProperty("text-indent","-9mm");
+      }
+    } else if(hasCls("doc-title")||hasCls("party-row")
+        ||hasCls("sign-row")||hasCls("head-right")
+        ||hasCls("inj-title")||hasCls("inj-sign-line")
+        ||hasCls("val")||hasCls("long")||hasCls("phone-lbl")){
+      dst[i].style.setProperty("white-space","normal");
+      dst[i].style.setProperty("overflow","visible");
+      dst[i].style.setProperty("overflow-wrap","anywhere");
     }
   }
   /* 匯出轉圖禁止文字自動放大（v390）：foreignObject 沒有 viewport，
@@ -16536,7 +16602,12 @@ function cloneSheetForExport(sheet){
   clone.style.margin="0";
   clone.style.boxShadow="none";
   clone.style.width=sheet.offsetWidth+"px";
-  clone.style.height=sheet.offsetHeight+"px";
+  /* 整頁高度不寫死（v461）：min-height 照預覽整頁高，內容
+     在複製體排版變高（字體較寬／放大、多折行）就跟著長高，
+     rasterizeSheet 預留高度接住、轉完裁掉多餘白邊；
+     正常字體高度與預覽一模一樣，不變 */
+  clone.style.height="auto";
+  clone.style.minHeight=sheet.offsetHeight+"px";
   return clone;
 }
 /* 簽名圖不靠 foreignObject 渲染：iOS Safari 把表格包成 SVG
@@ -16576,7 +16647,7 @@ function preloadSignatures(sigs){
     });
   }));
 }
-function drawSignatures(ctx,sigs,scale){
+function drawSignatures(ctx,sigs,scale,shiftY){
   sigs.forEach(function(s){
     if(!s.img||!s.w||!s.h) return;
     var iw=s.img.naturalWidth, ih=s.img.naturalHeight;
@@ -16584,9 +16655,50 @@ function drawSignatures(ctx,sigs,scale){
     var k=Math.min(s.w/iw,s.h/ih); /* object-fit:contain */
     var dw=iw*k, dh=ih*k;
     var dx=s.x+(s.w-dw)/2; /* object-position:center bottom */
-    var dy=s.y+(s.h-dh);
+    var dy=s.y+(shiftY||0)+(s.h-dh);
     ctx.drawImage(s.img,dx*scale,dy*scale,dw*scale,dh*scale);
   });
+}
+/* 量測複製體裡簽名圖的實際位置（v461）：複製體版面可長高
+   （字體較寬／放大時題目框、答行往下移，簽名列跟著下移），
+   簽名不能再照預覽座標畫，否則偏離簽名線。轉圖前把複製體
+   放到畫面外同寬量一次，簽名座標以複製體排版為準；
+   回傳複製體實際高度，轉圖後再與畫面內容底對照，
+   foreignObject 排版若又比量測高（瀏覽器在轉圖時放大
+   文字），差額當作簽名下移量補上（見 rasterizeSheet） */
+function measureCloneSignatures(clone,w,sigs){
+  var host=document.createElement("div");
+  host.style.cssText="position:absolute;left:-10000px;top:0;"
+    +"visibility:hidden;width:"+w+"px";
+  document.body.appendChild(host);
+  host.appendChild(clone);
+  var cr=clone.getBoundingClientRect();
+  var cloneH=clone.offsetHeight;
+  clone.querySelectorAll(".sign-img,.inj-sign-img")
+    .forEach(function(el,i){
+      if(!sigs[i]) return;
+      var er=el.getBoundingClientRect();
+      sigs[i].x=er.left-cr.left;
+      sigs[i].y=er.top-cr.top;
+      sigs[i].w=el.offsetWidth;
+      sigs[i].h=el.offsetHeight;
+    });
+  host.removeChild(clone);
+  host.remove();
+  return cloneH;
+}
+/* 畫布最後一列有內容（深色像素）的列號，找不到回 -1 */
+function canvasLastDarkRow(ctx,canvas){
+  var W=canvas.width,H=canvas.height;
+  var data=ctx.getImageData(0,0,W,H).data;
+  for(var y=H-1;y>=0;y--){
+    var row=y*W*4;
+    for(var x=0;x<W;x+=2){
+      var i=row+x*4;
+      if(data[i]<200||data[i+1]<200||data[i+2]<200) return y;
+    }
+  }
+  return -1;
 }
 function rasterizeSheet(sheet){
   var sigs=sheetSignatures(sheet);
@@ -16594,20 +16706,30 @@ function rasterizeSheet(sheet){
   return new Promise(function(resolve,reject){
     var w=sheet.offsetWidth,h=sheet.offsetHeight;
     if(!w||!h){ reject(new Error("sheet size")); return; }
+    /* 預留高度（v461）：複製體排版若比預覽高（字體較寬／
+       放大、多折行，框跟著長高見 cloneSheetForExport），
+       多出的內容往下長進預留區，不被整頁高度切掉底部
+       （簽名列）。轉完再裁掉沒用到的白邊（cropCanvasBottom），
+       正常字體裁回原整頁高，PDF 版面不變；真的長高了，
+       圖片變高、PDF 組裝等比縮進 A4，內容完整不切 */
+    var renderH=Math.round(h*1.7);
     var wrap=document.createElement("div");
     wrap.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
     wrap.style.cssText="margin:0;padding:0;background:#ffffff;overflow:hidden;"
       +"-webkit-text-size-adjust:none;text-size-adjust:none;"
-      +"width:"+w+"px;height:"+h+"px";
+      +"width:"+w+"px;height:"+renderH+"px";
     var clone=cloneSheetForExport(sheet);
+    /* 簽名座標以複製體實際排版量測為準（v461，版面長高
+       簽名跟著下移，不照舊預覽座標）；量完才拿掉 img */
+    var cloneH=measureCloneSignatures(clone,w,sigs);
     /* 已預載成功的簽名改由 drawSignatures 直接畫上 canvas，
        複製體裡的 img 拿掉不重複畫；預載失敗的保留原 img */
     clone.querySelectorAll(".sign-img,.inj-sign-img")
       .forEach(function(el,i){ if(sigs[i]&&sigs[i].img) el.remove(); });
     wrap.appendChild(clone);
-    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h
-      +'" viewBox="0 0 '+w+" "+h+'"><foreignObject x="0" y="0" width="'+w
-      +'" height="'+h+'">'
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+renderH
+      +'" viewBox="0 0 '+w+" "+renderH+'"><foreignObject x="0" y="0" width="'+w
+      +'" height="'+renderH+'">'
       +new XMLSerializer().serializeToString(wrap)
       +"</foreignObject></svg>";
     var img=new Image();
@@ -16622,13 +16744,28 @@ function rasterizeSheet(sheet){
         var scale=Math.min(2.6,2000/w);
         var canvas=document.createElement("canvas");
         canvas.width=Math.round(w*scale);
-        canvas.height=Math.round(h*scale);
+        canvas.height=Math.round(renderH*scale);
         var ctx=canvas.getContext("2d");
         ctx.fillStyle="#ffffff";
         ctx.fillRect(0,0,canvas.width,canvas.height);
         ctx.drawImage(img,0,0,canvas.width,canvas.height);
-        drawSignatures(ctx,sigs,canvas.width/w);
-        if(canvasLooksBlank(ctx,canvas)){ reject(new Error("blank")); return; }
+        /* foreignObject 排版若比量測複製體更高（轉圖時文字
+           被放大），內容底（最後一列深色＋約 7mm 下邊距）
+           與複製體高度的差額就是簽名列實際下移量，補上
+           再畫簽名，簽名永遠落在簽名線上（v461） */
+        var shiftY=0;
+        if(sigs.some(function(s){ return !!s.img; })){
+          var lastDark=canvasLastDarkRow(ctx,canvas);
+          if(lastDark>0){
+            shiftY=Math.max(0,lastDark/scale+26-cloneH);
+            if(shiftY<2) shiftY=0;
+          }
+        }
+        drawSignatures(ctx,sigs,canvas.width/w,shiftY);
+        canvas=cropCanvasBottom(canvas,Math.round(h*scale),scale);
+        if(canvasLooksBlank(canvas.getContext("2d"),canvas)){
+          reject(new Error("blank")); return;
+        }
         resolve(canvas);
       }catch(e){ reject(e); }
     };
@@ -16640,6 +16777,38 @@ function rasterizeSheet(sheet){
     img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   });
   });
+}
+/* 裁掉預留高度沒用到的白邊（v461）：由下往上找最後一列
+   有內容（深色像素）的列，裁到該列加約 7mm 下邊距，
+   但至少保留原整頁高。正常字體內容在原整頁高內，
+   裁回原高、版面不變；複製體長高了就保留長高後的
+   完整內容，PDF 等比縮進 A4 不切底部。讀不到像素
+   （被瀏覽器擋）就原圖回傳，不擋匯出 */
+function cropCanvasBottom(canvas,minH,scale){
+  try{
+    var ctx=canvas.getContext("2d");
+    var W=canvas.width,H=canvas.height;
+    if(H<=minH) return canvas;
+    var data=ctx.getImageData(0,0,W,H).data;
+    var last=-1;
+    for(var y=H-1;y>=0 && last<0;y--){
+      var row=y*W*4;
+      for(var x=0;x<W;x+=2){
+        var i=row+x*4;
+        if(data[i]<200||data[i+1]<200||data[i+2]<200){ last=y; break; }
+      }
+    }
+    if(last<0) return canvas;
+    var cropH=Math.min(H,Math.max(minH,last+1+Math.round(26*scale)));
+    if(cropH>=H) return canvas;
+    var out=document.createElement("canvas");
+    out.width=W; out.height=cropH;
+    var octx=out.getContext("2d");
+    octx.fillStyle="#ffffff";
+    octx.fillRect(0,0,W,cropH);
+    octx.drawImage(canvas,0,0);
+    return out;
+  }catch(e){ return canvas; }
 }
 function canvasLooksBlank(ctx,canvas){
   try{
