@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v462">
+<meta name="app-version" content="v463">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,18 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v463 同步同事版注意（boss 要求預覽表格所有
+     內容太多自動增加一行、不要跑版，或自行變更
+     字體大小；傷者名稱很多時自動增加行數）：只改
+     index.html，manifest／圖示／sw.js 不用動，
+     後端不用改。預覽表格每一區（表頭、當事人列、
+     個人資料表、題目框、答行與填入線、保險證小框、
+     肇事經過、結尾簽名列、傷者筆錄姓名等個人資料
+     與問答）內容太長時先自動縮小字級到可讀下限，
+     還塞不下就自動換行增加一行、框格與整頁跟著
+     長高，不切字、不重疊、不溢出右緣；匯出 PDF／
+     圖片複製體與列印同步同一套，傷者姓名再長也
+     在姓名格內逐行增加、整列長高。
      v462 同步同事版注意（boss 實測統計同一件出現
      兩筆：一筆未上傳、一筆已上傳）：只改
      index.html，manifest／圖示／sw.js 不用動，
@@ -1170,7 +1182,8 @@ h1.step-title{font-size:clamp(22px,5.6vw,30px);line-height:1.28;margin:7px 0 4px
 .party-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .party-tabs:empty{display:none}
 .party-tab{min-height:42px;padding:7px 13px;border:2px solid var(--line);border-radius:99px;
-  background:var(--card);color:var(--ink);font-size:15.5px;font-weight:700;white-space:nowrap}
+  background:var(--card);color:var(--ink);font-size:15.5px;font-weight:700;
+  max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
 .party-tab.selected{border-color:var(--zebra-red);background:var(--zebra-red);color:#fff}
 .party-tab .done-mark{color:var(--ok)}
 .party-tab.selected .done-mark{color:inherit}
@@ -1974,6 +1987,29 @@ body.preview-force{overflow:hidden}
 /* 表格各區不被 flex 壓縮：高度不夠時整頁變高，不擠掉下方文字
    （.qsec.grow 與 .spacer 後面的 flex:1 仍可伸縮填滿頁面） */
 .sheet>*{flex-shrink:0}
+/* 內容太多自動增加一行（v463，boss 要求所有內容適用）：
+   表格每一區的文字都允許在格內換行，長字串（英文、數字、
+   無空白長句）塞不下時在格內折行、框格跟著長高，
+   不溢出右緣、不壓到下一行。單行列（表頭／當事人／簽名）
+   與答行、個人資料值格照舊先由量測自動縮小字級，
+   縮到可讀下限還塞不下才換行加行（見 fitHeadRows／
+   fitOneLineRows／fitValCells）；這裡先把換行能力備好，
+   量測沒跑到（列印、字體較寬裝置）也不跑版 */
+.sheet .qbox,.sheet .aline,.sheet .foot,.sheet .side-note,
+.sheet .ins-cell,.sheet td.addr,.sheet .inj-val,.sheet .inj-col,
+.sheet .inj-addr,.sheet .inj-close,.sheet .inj-subtitle{
+  overflow-wrap:anywhere}
+.sheet .fill{overflow-wrap:anywhere}
+/* 答行放行換行時，填入線裡的長內容跟著在線內換行加行：
+   以前填入線是不可斷的 inline-block，內容比整行寬時
+   即使答行換行，填入線本身仍溢出右緣被切（問題十五
+   補充意見、問題十乘員說明等長內容） */
+.sheet .aline:not(.fit-one) .fill,.sheet .inj-val .fill,
+.sheet .inj-close .fill{white-space:normal;max-width:100%}
+/* 個人資料值格縮到下限還塞不下：改換行加行、列高長高，
+   字不再縮到看不清（fitValCells 量測後加這個類別） */
+.sheet td.val-wrap{white-space:normal;overflow:visible;
+  overflow-wrap:anywhere;line-height:1.3}
 /* 直式放大取消縮放看原尺寸；橫式表格本來就滿寬，放大改再放大
    1.5 倍左右滑看細節（fitSheets 給 transform，不被這條蓋掉） */
 #preview:not(.landscape-layout) #sheets.zoomed .sheet{transform:none!important}
@@ -2106,7 +2142,7 @@ body.preview-force{overflow:hidden}
 .sheet .q1wrap{display:grid;grid-template-columns:minmax(0,1fr) 28mm}
 .sheet .q1wrap .qbox{border-right:none}
 .sheet .ins-cell{display:flex;align-items:center;justify-content:center;
-  gap:.5mm;padding:.7mm;white-space:nowrap;text-align:center;
+  gap:.5mm;padding:.7mm;white-space:normal;text-align:center;
   border-left:.45mm solid #111;border-right:.45mm solid #111}
 /* 標題格上下框線與題目框上下框線切齊（同 .45mm 黑線） */
 .sheet .ins-cell.top{border-top:.45mm solid #111;
@@ -3913,7 +3949,13 @@ html[data-theme="afternoon"] .cover-title{
 .sheet .inj-col{display:flex;flex-direction:column;justify-content:center;align-items:center;
   text-align:center;padding:1mm .8mm;line-height:1.35;min-width:0}
 .sheet .inj-col + .inj-col{border-left:.35mm solid #111}
-.sheet .inj-col .inj-col-val{font-weight:700;overflow-wrap:anywhere}
+.sheet .inj-col .inj-col-val{font-weight:700;overflow-wrap:anywhere;
+  max-width:100%;line-height:1.35}
+/* 傷者姓名很多字（v463）：姓名格寬度固定，名字在格內
+   逐行增加、整列跟著長高，其他欄位同列拉齊不跑版；
+   英文長名、無空白長串也一樣在格內折行 */
+.sheet .inj-col{min-width:0}
+.sheet .inj-addr b{overflow-wrap:anywhere}
 .sheet .inj-addr{flex:1 1 auto;justify-content:center;align-items:flex-start;text-align:left;padding:1mm 1.6mm;font-size:4.4mm;line-height:1.32}
 .sheet .inj-addr b{font-weight:700}
 /* 傷者筆錄電話同主表放大一點（4.5mm）：格寬 52mm 扣 padding 後
@@ -4262,9 +4304,12 @@ html.xmas-on .xmas-sleigh{display:block}
   /* 表格本身就是整張 A4，@page 不再加邊界，印出來表格寬度
      跟預覽／PDF 一致不縮水；高度少留 0.6mm 防瀏覽器進位
      多擠出一張空白頁（伸縮區自動吸收，不裁內容） */
+  /* 內容太多整頁長高時（v463 自動加行）列印跟著變高、
+     超出 A4 就續到下一張，不裁切不重疊；正常內容
+     min-height 撐滿一頁，版面與之前相同 */
   .sheet{box-shadow:none;transform:none!important;margin:0 auto;
-    height:296.4mm;min-height:0;
-    page-break-after:always;page-break-inside:avoid}
+    height:auto;min-height:296.4mm;
+    page-break-after:always}
   .sheet-wrap:last-child .sheet{page-break-after:auto}
   .sheet .qbox:hover,.sheet .aline:hover{background:none}
   .sheet .end-time-slot.just-filled{animation:none;background:none;box-shadow:none}
@@ -4410,7 +4455,7 @@ html.xmas-on .xmas-sleigh{display:block}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v462</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v463</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5258,7 +5303,14 @@ html.xmas-on .xmas-sleigh{display:block}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v462</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v463</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <p class="cl-brief"><span class="nb">表格內容太多</span><span class="nb">自動加行不跑版</span>。</p>
+        <ul class="cl-detail">
+          <li>預覽表格所有內容太長時自動處理、不跑版：表頭、當事人列、個人資料表、題目框、答行與填入內容、保險證小框、肇事經過、結尾簽名列，以及傷者筆錄姓名等個人資料與問答，先自動縮小字級到還看得清楚的下限，還塞不下就自動換行增加一行，框格與整頁跟著長高，不切字、不重疊、不溢出右邊。傷者姓名很多字時在姓名格內逐行增加、整列長高。匯出 PDF／圖片與列印同步同一套。封面版號同步 v463。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v462</span><span class="changelog-date">2026/12/27</span></div>
         <p class="cl-brief"><span class="nb">統計同一件</span><span class="nb">不再重複未上傳</span>。</p>
         <ul class="cl-detail">
           <li>修統計表格同一件出現兩筆（一筆未上傳、一筆已上傳）：同事先下載 JPG、再分享 PDF 上傳雲端，兩次匯出各記一筆，合併時同來源同事故不硬併就並排顯示。現在自動偵測已上傳並合併：同防竄改編號、同雲端檔案，或同事故時間地點＋處理人員＋詢問人相容的紀錄併成一筆，以已上傳為準，次數與明細都不重複；編號不同的兩份已上傳 PDF（返回修改再上傳）照舊分開。之後同一件先下載圖片再分享 PDF 也只記一筆。封面版號同步 v462。</li>
@@ -5269,13 +5321,6 @@ html.xmas-on .xmas-sleigh{display:block}
         <p class="cl-brief"><span class="nb">修匯出 PDF</span><span class="nb">題目壓到答行</span>。</p>
         <ul class="cl-detail">
           <li>修有同事上傳的 PDF 問題十一題目第二行掉出框外、壓到答行：那支手機字體較寬，問題十一第一行原本塞到最滿，匯出轉圖重新排版多折一行，題目框高度又寫死，多出的一行就溢出重疊。現在問題十一斷行提前、兩行字數平均留足餘裕；匯出時題目框與答行高度改跟著文字長高，整頁預留高度接住、轉完裁掉白邊，底部簽名列不被切；答行、表頭與個人資料格塞不下改自動換行，不切字不重疊。字體放大也已模擬匯出驗證正常。舊的跑版 PDF 請更新後重新分享上傳一份新的。封面版號同步 v461。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v460</span><span class="changelog-date">2026/12/26</span></div>
-        <p class="cl-brief"><span class="nb">加入桌面</span><span class="nb">不再變黑畫面</span>。</p>
-        <ul class="cl-detail">
-          <li>修在 Muse 裡點「好，加入」變黑畫面：內嵌畫面不再用 intent 跳轉（會被 App 攔下、只剩黑畫面），改開正式網頁（帶 #install），新畫面一樣直接問「加入桌面嗎？」，再按一次「好，加入」跳系統確認加入。在瀏覽器分頁裡加入桌面照舊。封面版號同步 v460。</li>
         </ul>
       </li>
     </ul>
@@ -13764,11 +13809,16 @@ function fitOneLineRows(){
    v390 起一併量測，溢出格線才縮（見上），直式欄（性別／電話）
    本來就上下疊字，不量測。 */
 function fitValCells(){
-  var MIN_PX=1.5*96/25.4; /* 字級下限約 1.5mm，再長也縮到塞得下為止 */
-  /* 個人資料表值格（姓名、性別、職業、車號、車種、電話；身分證字號與
-     出生年月日值除外）與電話公／宅／行標籤格：以 Range 量文字實際寬度
+  /* 字級下限約 3.2mm（內文 4.4mm）：縮到下限還塞不下
+     就改換行增加一行（v463），不再縮到看不清或被切掉 */
+  var MIN_PX=3.2*96/25.4;
+  /* 個人資料表值格（姓名、性別、職業、車號、車種、電話、身分證
+     字號、出生年月日）與標籤格：以 Range 量文字實際寬度
      （td 的 scrollWidth 量不到溢出），比格內寬就等比縮小字級，
      完整塞進格內、不溢出不壓線；欄寬足夠時不動字級。
+     縮到下限還塞不下（姓名很長、電話含分機很長等）改加
+     .val-wrap 換行：格子增加一行、列高跟著長高，整頁由
+     敘述區伸縮吸收或整頁變高，不切字不跑版。
      整頁縮放（transform）同時影響文字與格寬，比例不變；
      不同裝置字體（細明體／宋體）字寬不同，一律以當下量測為準。 */
   var measureCtx=null;
@@ -13777,8 +13827,9 @@ function fitValCells(){
     "#sheets td.val,#sheets td.lbl:not(.vert)"
   ).forEach(function(el){
     el.style.fontSize="";
+    el.classList.remove("val-wrap");
     if(!el.textContent || !el.offsetWidth) return;
-    for(var guard=0;guard<4;guard++){
+    for(var guard=0;guard<6;guard++){
       var range=document.createRange();
       range.selectNodeContents(el);
       var textW=range.getBoundingClientRect().width;
@@ -13789,7 +13840,9 @@ function fitValCells(){
       /* 值格 overflow:hidden＋nowrap 時，Range 量到的寬度可能被
          格子裁掉、看起來剛好塞下，實際文字卻超出格線被切；
          再用 canvas 以同字體量一次未裁切的真實文字寬取較大者，
-         電話含分機等長號碼也保證縮回格內、不超出格子 */
+         電話含分機等長號碼也保證縮回格內、不超出格子。
+         兩行標籤（.long）含 <br>，canvas 量的是整段寬度不準，
+         只用 Range 量測（每行各自量、取最寬行） */
       if(measureCtx && !el.classList.contains("long")){
         measureCtx.font=cs.fontWeight+" "+cs.fontSize+" "+cs.fontFamily;
         var ls=parseFloat(cs.letterSpacing)||0;
@@ -13805,15 +13858,20 @@ function fitValCells(){
           +2.3)*scale;
       if(textW<=innerW) break;
       var size=parseFloat(cs.fontSize);
+      if(size<=MIN_PX+0.5){
+        /* 已縮到下限還塞不下：換行增加一行，列高長高 */
+        el.classList.add("val-wrap");
+        break;
+      }
       var next=Math.max(size*innerW/textW*0.98,MIN_PX);
       el.style.fontSize=next+"px";
-      if(next<=MIN_PX) break;
     }
   });
   /* 住址格字級與上方一致（4.4mm）且不自動縮字：只清掉舊的逐格字級，
-     長住址自然換行、列高跟著長，多出的高度由敘述區伸縮吸收 */
+     長住址自然換行增加一行、列高跟著長，多出的高度由敘述區吸收 */
   document.querySelectorAll("#sheets td.addr").forEach(function(el){
     el.style.fontSize="";
+    el.classList.remove("val-wrap");
   });
 }
 /* 表頭與單行列溢出保險（v390）：標題＋右上日期地點、當事人 A～H 列、
@@ -13821,33 +13879,79 @@ function fitValCells(){
    字體較寬的裝置量到溢出才等比縮小該列字級，標題不再壓到日期、
    右端不再被切出頁面。量不到寬度（預覽隱藏）就靠 CSS 版面。 */
 function fitHeadRows(){
+  /* 表頭與單行列（v390 保險＋v463 自動加行）：標題＋右上
+     日期地點、當事人 A～H 列、簽名列、傷者標題與簽名列
+     都是單行，正常字體塞得下不動；字體較寬或內容太長
+     （處理地點名稱很長等）先等比縮小字級，縮到下限還
+     塞不下就改換行增加一行、整區長高，不壓字不切字。
+     量不到寬度（預覽隱藏）就靠 CSS 版面，列印／匯出前
+     renderAllSheets 會在量測狀態再跑一次 */
   document.querySelectorAll("#sheets .head-grid").forEach(function(grid){
     var title=grid.querySelector(".doc-title");
     var right=grid.querySelector(".head-right");
     if(!title||!right||!grid.clientWidth) return;
-    title.style.fontSize=""; right.style.fontSize="";
-    for(var guard=0;guard<4;guard++){
+    grid.style.flexWrap="";
+    [title,right].forEach(function(el){
+      el.style.fontSize=""; el.style.whiteSpace="";
+      el.style.overflow=""; el.style.overflowWrap="";
+      el.style.flexBasis="";
+    });
+    var fits=false;
+    for(var guard=0;guard<5;guard++){
       var need=title.scrollWidth+right.scrollWidth+12; /* gap 3mm 約 12px */
-      if(need<=grid.clientWidth+1) break;
+      if(need<=grid.clientWidth+1){ fits=true; break; }
       var f=(grid.clientWidth-2)/need;
       var ts=parseFloat(getComputedStyle(title).fontSize);
       var rs=parseFloat(getComputedStyle(right).fontSize);
-      title.style.fontSize=Math.max(ts*f,4.0*96/25.4)+"px";
-      right.style.fontSize=Math.max(rs*f,3.2*96/25.4)+"px";
+      var nt=Math.max(ts*f,4.0*96/25.4);
+      var nr=Math.max(rs*f,3.2*96/25.4);
+      if(nt>=ts-0.5 && nr>=rs-0.5) break; /* 已到下限 */
+      title.style.fontSize=nt+"px";
+      right.style.fontSize=nr+"px";
+    }
+    if(!fits && title.scrollWidth+right.scrollWidth+12>grid.clientWidth+1){
+      /* 縮到下限還塞不下：標題整行、日期地點換到下一行靠右，
+         表頭增加一行長高，內容完整不重疊 */
+      grid.style.flexWrap="wrap";
+      title.style.whiteSpace="normal";
+      title.style.overflow="visible";
+      title.style.overflowWrap="anywhere";
+      title.style.flexBasis="100%";
+      right.style.whiteSpace="normal";
+      right.style.overflowWrap="anywhere";
+      right.querySelectorAll(".fill").forEach(function(fl){
+        fl.style.whiteSpace="normal";
+        fl.style.maxWidth="100%";
+      });
+    } else {
+      right.querySelectorAll(".fill").forEach(function(fl){
+        fl.style.whiteSpace=""; fl.style.maxWidth="";
+      });
     }
   });
   document.querySelectorAll(
     "#sheets .party-row,#sheets .sign-row,#sheets .inj-title,#sheets .inj-sign-line"
   ).forEach(function(row){
     row.style.fontSize="";
+    row.style.whiteSpace="";
+    row.style.flexWrap="";
+    row.style.overflowWrap="";
     if(!row.clientWidth) return;
-    for(var guard=0;guard<4;guard++){
-      if(row.scrollWidth<=row.clientWidth+1) break;
+    var fits=false;
+    for(var guard=0;guard<5;guard++){
+      if(row.scrollWidth<=row.clientWidth+1){ fits=true; break; }
       var size=parseFloat(getComputedStyle(row).fontSize);
       var next=Math.max(size*(row.clientWidth-2)/row.scrollWidth,
         3.2*96/25.4);
+      if(next>=size-0.5) break; /* 已到下限 */
       row.style.fontSize=next+"px";
-      if(next<=3.2*96/25.4) break;
+    }
+    if(!fits && row.scrollWidth>row.clientWidth+1){
+      /* 縮到下限還塞不下：換行增加一行（flex 列改可折行），
+         簽名線／詢問人線跟著移到下一行，不切字不溢出 */
+      row.style.whiteSpace="normal";
+      row.style.flexWrap="wrap";
+      row.style.overflowWrap="anywhere";
     }
   });
 }
@@ -16601,9 +16705,30 @@ function cloneSheetForExport(sheet){
     } else if(hasCls("doc-title")||hasCls("party-row")
         ||hasCls("sign-row")||hasCls("head-right")
         ||hasCls("inj-title")||hasCls("inj-sign-line")
-        ||hasCls("val")||hasCls("long")||hasCls("phone-lbl")){
+        ||hasCls("val")||hasCls("long")||hasCls("phone-lbl")
+        ||hasCls("qbox")||hasCls("ins-cell")||hasCls("side-note")
+        ||hasCls("foot")||hasCls("addr")||hasCls("lbl")
+        ||hasCls("inj-val")||hasCls("inj-col")
+        ||hasCls("inj-col-val")||hasCls("inj-addr")
+        ||hasCls("inj-close")||hasCls("inj-subtitle")
+        ||hasCls("story-text")||hasCls("extra-qa-line")){
+      /* v463：複製體所有文字區都可換行增加一行——預覽量測
+         已縮字／換行到塞得下，正常字體排版不變；複製體
+         字體較寬時塞不下的地方自動折行、框格長高，
+         整頁預留高度接住，不切字不重疊不溢出右緣。
+         傷者姓名格（inj-col-val）同理逐行增加 */
       dst[i].style.setProperty("white-space","normal");
       dst[i].style.setProperty("overflow","visible");
+      dst[i].style.setProperty("overflow-wrap","anywhere");
+      if(hasCls("party-row")||hasCls("sign-row")
+          ||hasCls("inj-sign-line")||hasCls("head-grid"))
+        dst[i].style.setProperty("flex-wrap","wrap");
+    }
+    if(hasCls("fill")){
+      /* 填入線長內容在複製體線內換行加行（v463）：寬度不
+         超過所在行，內容再長也不溢出右緣被切 */
+      dst[i].style.setProperty("white-space","normal");
+      dst[i].style.setProperty("max-width","100%");
       dst[i].style.setProperty("overflow-wrap","anywhere");
     }
   }
