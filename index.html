@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v468">
+<meta name="app-version" content="v469">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,19 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v469 同步同事版注意（boss 定案節慶時段每年都一樣
+     自動開閉）：只改 index.html，manifest／圖示／sw.js
+     不用動，後端不用改。聖誕每年 12/23 00:00 自動開啟、
+     12/26 24:00（即 12/27 00:00）自動關閉；元旦每年
+     12/30 00:00 自動開啟、1/2 24:00（即 1/3 00:00）
+     自動關閉，年年循環，同事版與 Muse 私有版都一樣，
+     頁面開著跨過時間點也會自動開／關。開發者模式
+     「節慶」兩列下方灰字標明自動開閉時段，完整詞組
+     不斷句。自動期間每次打開都先開啟（手動關掉只關
+     這一次）；非自動期間手動開關記住到下一次自動期間
+     結束，自動關閉不被舊的手動開啟紀錄擋住。2026/12/30
+     前 Muse 私有版元旦預覽照舊，之後每年照排程走。
+     封面版號 v469。
      v468 同步同事版注意（boss 看過 v467 預覽說好，
      要求加進開發者「節慶」、自動開啟關閉）：只改
      index.html，manifest／圖示／sw.js 不用動，後端
@@ -433,11 +446,12 @@ window.addEventListener("appinstalled",function(){
    封面與封底下雪加大、內頁維持原本小雪、頁面下方
    加厚積雪（封底也一樣），
    全部不擋字不擋點按），
-   大家更新後打開直接看到，不用另外開啟；2026/12/26
-   早上 6 點前每次打開都先開啟（在「節慶」關掉只關這一次，
-   下次打開又先開啟），12/26 早上 6 點一到自動關閉、
-   恢復平常版面，之後在「節慶」重新開啟才會記住
-   （存在這支手機 localStorage）；
+   大家更新後打開直接看到，不用另外開啟；v469 起聖誕
+   每年 12/23 00:00 自動開啟、12/26 24:00 自動關閉，
+   元旦每年 12/30 00:00 自動開啟、1/2 24:00 自動關閉，
+   年年循環（自動期間在「節慶」關掉只關這一次，下次
+   打開又先開啟；非自動期間手動開關記住到下一次自動
+   期間結束，存在這支手機 localStorage）；
    開發者模式（設定問題六預設／服務區範本導入）仍要先輸入
    開發者密碼，只有開發者能修改，裡面另有「統計表格」：
    開啟時即時抓雲端最新資料（開著每 15 秒自動更新），緊湊
@@ -555,73 +569,133 @@ function setThemePreview(mode){
 applyDayNightTheme();
 </script>
 <script>
-/* 聖誕節模式 v407 正式推出：2026/12/26 早上 6 點前，
-   每次打開都先開啟（不管之前在開發者模式「節慶」有沒有
-   關掉過）；12/26 早上 6 點一到自動關閉，之後只有在
-   「節慶」重新手動開啟（存 festivalChristmasV2=on）
-   才會開啟。先在 head 判斷，開頁第一畫面就對、不閃一下 */
-window.__XMAS_UNTIL=new Date(2026,11,26,6,0,0).getTime();
-(function(){
-  var on=Date.now()<window.__XMAS_UNTIL;
-  if(!on){
-    try{ on=window.localStorage.getItem("festivalChristmasV2")==="on"; }
-    catch(e){ on=false; }
-  }
-  if(on) document.documentElement.classList.add("xmas-on");
-})();
-</script>
-<script>
-/* 元旦節慶模式 v468 正式排程（boss 看過 v465–v467 預覽
-   後定案，加進開發者模式「節慶」自動開啟關閉）：
-   2026/12/30 00:00 自動開啟、2027/1/2 24:00 自動關閉
-   （結束時間寫 1/3 00:00，同事版也一樣）；12/30 前只有
-   boss 透過 Muse 私有版開啟時預設開啟先預覽，同事
-   GitHub 版與公開連結維持平常版面。開發者「節慶」手動
-   開關：開始前存 festivalNewYearV1、結束後存
-   festivalNewYearV2 分開記，預覽期手動開啟的舊紀錄
-   不會擋住 1/2 24:00 自動關閉；自動開啟期間每次打開
-   都先開啟，手動關掉只關這一次。先在 head 判斷，開頁
-   第一畫面就對、不閃一下；與聖誕節模式同時只開一組，
-   元旦優先 */
-window.__NY_START=new Date(2026,11,30,0,0,0).getTime();
-window.__NY_END=new Date(2027,0,3,0,0,0).getTime();
-(function(){
-  var now=Date.now(),saved=null,savedAfter=null;
-  try{
-    saved=window.localStorage.getItem("festivalNewYearV1");
-    savedAfter=window.localStorage.getItem("festivalNewYearV2");
-  }catch(e){}
-  var on=(now>=window.__NY_START&&now<window.__NY_END)
-    ||(now<window.__NY_START&&saved==="on")
-    ||(now>=window.__NY_END&&savedAfter==="on");
-  if(!on&&saved===null&&now<window.__NY_START){
-    /* 預覽判定跟免進入密碼同一套訊號（見頁尾
-       isMusePrivateOpen）：GitHub 與公開連結不預覽 */
-    try{
-      var host=(window.location.hostname||"").toLowerCase();
-      var path=window.location.pathname||"";
-      var referrer="";
-      try{ referrer=document.referrer||""; }catch(e){}
-      if(host!=="github.io"&&host.slice(-10)!==".github.io"
-          &&path.indexOf("/s/")!==0
-          &&!/muse\.ai\/s\//.test(referrer)){
-        var embedded=false;
-        try{ embedded=window.self!==window.top; }
-        catch(e){ embedded=true; }
-        if(host==="muse.ai"||host.slice(-8)===".muse.ai"
-            ||/^\/spaces\/v2\/[^\/]+\//.test(path)
-            ||path.indexOf(
-              "jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan")>=0
-            ||(embedded
-              &&/^https?:\/\/([^\/]+\.)?muse\.ai(\/|$)/.test(referrer)))
-          on=true;
+/* 節慶自動開閉（v469，boss 定案每年都一樣）：聖誕每年
+   12/23 00:00 自動開啟、12/26 24:00 自動關閉；元旦每年
+   12/30 00:00 自動開啟、1/2 24:00 自動關閉，年年循環，
+   同事版與 Muse 私有版都一樣。自動期間每次打開都先
+   開啟，手動關掉只關這一次、不存選擇；非自動期間手動
+   開關存這支手機並標上「季」（上一個節慶的年份），
+   記住到下一次自動期間結束為止，自動關閉不會被舊的
+   手動開啟紀錄擋住。2026/12/30 前只有 boss 透過 Muse
+   私有版開啟時元旦預設開啟先預覽，之後每年照排程走。
+   先在 head 判斷，開頁第一畫面就對、不閃一下；兩組
+   同時只開一組，自動期間的那組優先，否則元旦優先 */
+window.__FESTIVAL__=(function(){
+  var KEYS={xmas:"festivalChristmasManual",
+            ny:"festivalNewYearManual"};
+  function info(kind,now){
+    now=(now==null?Date.now():now);
+    var y=new Date(now).getFullYear(),start,end,season;
+    if(kind==="xmas"){
+      start=new Date(y,11,23,0,0,0).getTime();
+      end=new Date(y,11,27,0,0,0).getTime(); /* 12/26 24:00 */
+      season=(now<start)?y-1:y;
+    }else{
+      if(now<new Date(y,0,3,0,0,0).getTime()){
+        start=new Date(y-1,11,30,0,0,0).getTime();
+        end=new Date(y,0,3,0,0,0).getTime(); /* 1/2 24:00 */
+        season=y-1;
+      }else if(now>=new Date(y,11,30,0,0,0).getTime()){
+        start=new Date(y,11,30,0,0,0).getTime();
+        end=new Date(y+1,0,3,0,0,0).getTime();
+        season=y;
+      }else{
+        start=new Date(y,11,30,0,0,0).getTime();
+        end=new Date(y+1,0,3,0,0,0).getTime();
+        season=y;
       }
-    }catch(e){}
+    }
+    return {start:start,end:end,season:season,
+            inWin:(now>=start&&now<end)};
   }
-  if(on){
-    document.documentElement.classList.add("ny-on");
-    document.documentElement.classList.remove("xmas-on");
+  function read(kind){
+    try{ return window.localStorage.getItem(KEYS[kind]); }
+    catch(e){ return null; }
   }
+  function write(kind,val){
+    try{ window.localStorage.setItem(KEYS[kind],val); }
+    catch(e){}
+  }
+  function manualOn(kind,now){
+    var inf=info(kind,now);
+    if(inf.inWin) return false;
+    return read(kind)==="on:"+inf.season;
+  }
+  function stateOn(kind,now){
+    return info(kind,now).inWin||manualOn(kind,now);
+  }
+  function saveManual(kind,on,now){
+    var inf=info(kind,now);
+    if(inf.inWin) return; /* 自動期間手動開關只管這一次 */
+    write(kind,(on?"on:":"off:")+inf.season);
+  }
+  return {info:info,manualOn:manualOn,stateOn:stateOn,
+          saveManual:saveManual,read:read,write:write};
+})();
+(function(){
+  var F=window.__FESTIVAL__,now=Date.now();
+  /* 舊版手動紀錄搬到新格式，只搬一次：聖誕舊紀錄
+     festivalChristmasV2、元旦舊紀錄 V1（開始前）／
+     V2（結束後）。搬完標上當時的季，自動期間結束後
+     就過期，不會擋住自動關閉 */
+  try{
+    var ls=window.localStorage;
+    if(F.read("xmas")===null){
+      var xo=ls.getItem("festivalChristmasV2");
+      if((xo==="on"||xo==="off")
+          &&now>=new Date(2026,11,26,6,0,0).getTime()){
+        var xi=F.info("xmas",now);
+        F.write("xmas",xo+":"+(xi.inWin?xi.season-1:xi.season));
+      }
+    }
+    if(F.read("ny")===null){
+      var n1=ls.getItem("festivalNewYearV1");
+      var n2=ls.getItem("festivalNewYearV2");
+      if(n2==="on"||n2==="off")
+        F.write("ny",n2+":"+F.info("ny",now).season);
+      else if((n1==="on"||n1==="off")
+          &&now<new Date(2027,0,3,0,0,0).getTime())
+        F.write("ny",n1+":2026");
+    }
+  }catch(e){}
+  var xIn=F.info("xmas",now).inWin;
+  var nIn=F.info("ny",now).inWin;
+  var xOn=false,nOn=false;
+  if(nIn) nOn=true;
+  else if(xIn) xOn=true;
+  else{
+    xOn=F.stateOn("xmas",now);
+    nOn=F.stateOn("ny",now);
+    if(!nOn&&F.read("ny")===null
+        &&now<new Date(2026,11,30,0,0,0).getTime()){
+      /* 2026/12/30 前 Muse 私有版預覽（判定跟免進入
+         密碼同一套訊號，見頁尾 isMusePrivateOpen）：
+         GitHub 與公開連結不預覽，之後每年照排程 */
+      try{
+        var host=(window.location.hostname||"").toLowerCase();
+        var path=window.location.pathname||"";
+        var referrer="";
+        try{ referrer=document.referrer||""; }catch(e){}
+        if(host!=="github.io"&&host.slice(-10)!==".github.io"
+            &&path.indexOf("/s/")!==0
+            &&!/muse\.ai\/s\//.test(referrer)){
+          var embedded=false;
+          try{ embedded=window.self!==window.top; }
+          catch(e){ embedded=true; }
+          if(host==="muse.ai"||host.slice(-8)===".muse.ai"
+              ||/^\/spaces\/v2\/[^\/]+\//.test(path)
+              ||path.indexOf(
+                "jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan")>=0
+              ||(embedded
+                &&/^https?:\/\/([^\/]+\.)?muse\.ai(\/|$)/.test(referrer)))
+            nOn=true;
+        }
+      }catch(e){}
+    }
+    if(xOn&&nOn) xOn=false; /* 同時只開一組，元旦優先 */
+  }
+  if(xOn) document.documentElement.classList.add("xmas-on");
+  if(nOn) document.documentElement.classList.add("ny-on");
 })();
 </script>
 <!-- 下載設定跟手帳同一套（v446，見 head 上方說明）：
@@ -4454,9 +4528,11 @@ html.xmas-on .xmas-sleigh{display:block}
    煙火動畫明顯一點（v466）：放大縮小幅度加大（0.8→1.22）
    ＋光暈擴散淡出＋線條加粗，每朵錯開相位輪流綻放，
    但不完全消失、隨時看得到。開關在開發者模式「節慶」，
-   2026/12/30 00:00 自動開啟、2027/1/2 24:00 自動關閉；
-   12/30 前只有 boss 的 Muse 私有版預設開啟預覽（見 head
-   判斷），同事版維持平常版面。關閉時 html 拿掉 .ny-on，
+   每年 12/30 00:00 自動開啟、1/2 24:00 自動關閉（v469
+   年年循環，聖誕每年 12/23 00:00 開、12/26 24:00 關）；
+   2026/12/30 前只有 boss 的 Muse 私有版預設開啟預覽
+   （見 head 判斷），同事版維持平常版面。關閉時 html
+   拿掉 .ny-on，
    整組裝飾一起消失、版面恢復 */
 .ny-deco{position:absolute;inset:0;z-index:2;pointer-events:none;display:none}
 html.ny-on .ny-deco{display:block}
@@ -4759,7 +4835,7 @@ html.ny-on .ny-greet{display:flex}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v468</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v469</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -4835,18 +4911,19 @@ html.ny-on .ny-greet{display:flex}
   </div>
 </div>
 <!-- 節慶（開發者模式裡）：節慶模式開關集中放這裡，
-     聖誕節模式 v407 正式推出、元旦節慶模式 v468 正式排程；
-     聖誕 2026/12/26 早上 6 點前每次打開都先開啟、時間到
-     自動關閉，元旦 2026/12/30 00:00 自動開啟、2027/1/2
-     24:00 自動關閉，12/30 前只有 Muse 私有版預設開啟
-     預覽；手動開關存在這支手機，兩組同時只開一組，
-     關掉整組裝飾消失、恢復平常版面 -->
+     v469 起每年都一樣自動開閉：聖誕每年 12/23 00:00
+     自動開啟、12/26 24:00 自動關閉，元旦每年 12/30
+     00:00 自動開啟、1/2 24:00 自動關閉，兩列下方灰字
+     標明時段、完整詞組不斷句；自動期間手動關掉只關
+     這一次，非自動期間手動開關存在這支手機，兩組同時
+     只開一組，關掉整組裝飾消失、恢復平常版面 -->
 <div class="dev-back hidden" id="festivalBack">
   <div class="dev-card" role="dialog" aria-modal="true" aria-labelledby="festivalTitle">
     <h2 id="festivalTitle">節慶</h2>
     <div class="festival-row">
       <div class="festival-main">
         <div class="festival-name">聖誕節模式</div>
+        <div class="festival-sub"><span class="nb">12/23 00:00 自動開啟・</span><span class="nb">12/26 24:00 自動關閉</span></div>
       </div>
       <span class="festival-state" id="xmasStateText">開</span>
       <button type="button" class="xmas-switch" id="xmasSwitch" role="switch" aria-checked="true" aria-label="聖誕節模式開關"><i aria-hidden="true"></i></button>
@@ -4854,7 +4931,7 @@ html.ny-on .ny-greet{display:flex}
     <div class="festival-row">
       <div class="festival-main">
         <div class="festival-name">元旦節慶模式</div>
-        <div class="festival-sub"><span class="nb">12/30 00:00 自動開啟</span>・<span class="nb">1/2 24:00 自動關閉</span></div>
+        <div class="festival-sub"><span class="nb">12/30 00:00 自動開啟・</span><span class="nb">1/2 24:00 自動關閉</span></div>
       </div>
       <span class="festival-state" id="nyStateText">開</span>
       <button type="button" class="xmas-switch" id="nySwitch" role="switch" aria-checked="true" aria-label="元旦節慶模式開關"><i aria-hidden="true"></i></button>
@@ -5628,7 +5705,14 @@ html.ny-on .ny-greet{display:flex}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v468</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v469</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <p class="cl-brief"><span class="nb">聖誕元旦每年自動開閉</span><span class="nb">灰字標明時段</span>。</p>
+        <ul class="cl-detail">
+          <li>節慶時段每年都一樣自動開閉：聖誕每年 12/23 00:00 自動開啟、12/26 24:00 自動關閉；元旦每年 12/30 00:00 自動開啟、1/2 24:00 自動關閉，年年循環，頁面開著跨過時間點也會自動開／關。開發者模式「節慶」聖誕與元旦兩列下方灰字標明自動開閉時段，完整詞組不斷句。自動期間每次打開都先開啟（手動關掉只關這一次），非自動期間手動開關記住到下一次自動期間結束。封面版號同步 v469。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v468</span><span class="changelog-date">2026/12/27</span></div>
         <p class="cl-brief"><span class="nb">元旦節慶正式排程</span><span class="nb">12/30 自動開</span><span class="nb">1/2 24:00 自動關</span>。</p>
         <ul class="cl-detail">
           <li>元旦節慶預覽定案，正式加進開發者模式「節慶」：2026/12/30 00:00 自動開啟、2027/1/2 24:00 自動關閉，封面與封底煙火、國旗小牌、彩旗串一起出現或消失，內頁保持乾淨；頁面開著跨過時間點也會自動開／關。12/30 前同事版維持平常版面，自動開啟期間每次打開都先開啟（在「節慶」手動關掉只關這一次），結束後恢復平常版面，之後在「節慶」手動開啟才記住。封面版號同步 v468。</li>
@@ -5641,15 +5725,6 @@ html.ny-on .ny-greet{display:flex}
           <li>元旦節慶預覽封底右上天空（放大國旗與右邊藍煙火之間）加一朵金色小煙火，動畫與其他煙火同款明顯綻放，不擋標題與按鈕；封底上方彩旗串正中間的國旗再大一點。</li>
           <li>封底黃色分享提醒版面縮小（收邊距），字體大小不變；「分享即上傳雲端」按鈕右邊加向左指的手指動圖，一下一下往左戳指著分享鈕。</li>
           <li>封底「查看預覽」格子還是被切到修好：選項面板改照海報實際寬度（扣底部預留）等比縮放、整組上移、高度放寬，間距、按鈕與黃色提醒收緊，提醒的箭頭不再單獨換一行；常態分享、返回填寫、查看預覽三顆完整露出不用捲，平常版與元旦版封底都一樣。封面版號同步 v467。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v466</span><span class="changelog-date">2026/12/27</span></div>
-        <p class="cl-brief"><span class="nb">煙火更明顯</span><span class="nb">詢問人上一題重選</span><span class="nb">選項一頁顯示</span>。</p>
-        <ul class="cl-detail">
-          <li>依圈圖調整元旦節慶預覽：警車車身彩帶徽章刪除；封面左下金色煙火移到主標右邊天空；煙火動畫明顯一點，放大縮小幅度加大、加光暈擴散、線條加粗，封面與封底都一樣；封底上方彩旗串正中間的國旗放大。</li>
-          <li>上方「詢問人：姓名・更改」刪除，改在當事人代號頁按「上一題」回詢問人選單重選：原本的人亮起，點正確的人改完回原頁、已填內容不用重填，按取消不更改；處理人員只有原詢問人一位時一起換成新詢問人。</li>
-          <li>選項盡量一頁顯示、不用滾動：上方進度列與工具列、卡片標題、選項高度與間距、上一題／下一題整體收緊，選項高度依可視高度自動縮；滾動保留不刪，內容真的比一屏高時照舊可捲。封面版號同步 v466。</li>
         </ul>
       </li>
     </ul>
@@ -24521,15 +24596,14 @@ render();
 </div>
 <script>
 /* 節慶模式（開發者模式「節慶」開關：聖誕節＋元旦）＋
-   更新目錄簡要／詳細切換。元旦 v468 正式排程：
-   2026/12/30 00:00 自動開啟、2027/1/2 24:00 自動
-   關閉，12/30 前只有 Muse 私有版預設開啟預覽（head
-   已先加 .ny-on），手動開關開始前存 festivalNewYearV1、
-   結束後存 festivalNewYearV2，與聖誕節模式同時只開一組。
-   聖誕節模式說明：
-   v407 正式推出：2026/12/26 早上 6 點前每次打開都先開啟
-   （head 已先加 .xmas-on）、時間到自動關閉，之後手動
-   開啟才存 festivalChristmasV2 記住，
+   更新目錄簡要／詳細切換。v469 起每年都一樣自動開閉：
+   聖誕每年 12/23 00:00 自動開啟、12/26 24:00 自動關閉，
+   元旦每年 12/30 00:00 自動開啟、1/2 24:00 自動關閉
+   （head 的 __FESTIVAL__ 算時段並先加好 .xmas-on／
+   .ny-on，2026/12/30 前 Muse 私有版元旦預覽照舊）。
+   自動期間手動關掉只關這一次；非自動期間手動開關存
+   這支手機並標上季，記住到下一次自動期間結束，兩組
+   同時只開一組。聖誕飄雪說明：
    開關切換即時生效並存回 localStorage；飄雪用 canvas：
    內頁維持原本小而淡的雪花慢慢飄、不遮字，封面與封底
    額外疊一層較大較密的雪花（下雪加大），切換頁面時
@@ -24537,7 +24611,7 @@ render();
    靜止雪花、不跑動畫，封面封底與內頁切換時重畫對應雪量 */
 (function(){
 "use strict";
-var KEY="festivalChristmasV2";
+var FEST=window.__FESTIVAL__;
 var root=document.documentElement;
 var canvas=document.getElementById("xmasSnow");
 var ctx=canvas?canvas.getContext("2d"):null;
@@ -24660,49 +24734,35 @@ function syncFestivalUI(){
   if(sub) sub.textContent="聖誕："+(on?"開":"關")
     +"・元旦："+(nyOn?"開":"關");
 }
-var XMAS_UNTIL=window.__XMAS_UNTIL
-  ||new Date(2026,11,26,6,0,0).getTime();
-function setChristmas(on,save){
+function setChristmas(on,save,saveOther){
   root.classList.toggle("xmas-on",!!on);
-  /* 與元旦節慶同時只開一組：開聖誕就關元旦 */
+  /* 與元旦節慶同時只開一組：開聖誕就關元旦。自動開啟
+     聖誕時 saveOther=false，元旦只先關這一次、不動它
+     的手動紀錄，聖誕自動關閉後照紀錄恢復 */
   if(on&&root.classList.contains("ny-on"))
-    setNewYear(false,true);
-  /* 12/26 早上 6 點前每次打開都先開啟，手動開關只管這一次、
-     不存選擇；時間到自動關閉後，手動開啟／關閉才存起來記住 */
-  if(save&&Date.now()>=XMAS_UNTIL){
-    try{ window.localStorage.setItem(KEY,on?"on":"off"); }catch(e){}
-  }
+    setNewYear(false,saveOther==null?save:saveOther);
+  /* 自動期間（每年 12/23 00:00–12/26 24:00）手動開關
+     只管這一次、不存選擇；非自動期間才存起來記住 */
+  if(save&&FEST) FEST.saveManual("xmas",!!on);
   syncFestivalUI();
   if(on){ resizeSnow(); startSnow(); }
   else stopSnow();
 }
 window.__setChristmasMode=setChristmas;
-/* 元旦節慶模式（v468 正式排程）：開關即時生效，封面封底
-   煙火／國旗小牌／彩旗串一起出現或消失 */
-var NY_KEY="festivalNewYearV1";
-var NY_KEY_AFTER="festivalNewYearV2";
-var NY_START=window.__NY_START
-  ||new Date(2026,11,30,0,0,0).getTime();
-var NY_END=window.__NY_END
-  ||new Date(2027,0,3,0,0,0).getTime();
+/* 元旦節慶模式（每年 12/30 00:00–1/2 24:00 自動開閉）：
+   開關即時生效，封面封底煙火／國旗小牌／彩旗串一起
+   出現或消失 */
 function isNyOn(){ return root.classList.contains("ny-on"); }
-function setNewYear(on,save){
+function setNewYear(on,save,saveOther){
   root.classList.toggle("ny-on",!!on);
-  /* 12/30 00:00–1/2 24:00 自動開啟期間，每次打開都先
-     開啟，手動開關只管這一次、不存選擇；開始前手動
-     開關存 V1（預覽選擇），結束後存 V2 分開記，預覽期
-     手動開啟不會擋住 1/2 24:00 自動關閉 */
-  var now=Date.now();
-  if(save&&now<NY_START){
-    try{ window.localStorage.setItem(NY_KEY,on?"on":"off"); }
-    catch(e){}
-  }else if(save&&now>=NY_END){
-    try{
-      window.localStorage.setItem(NY_KEY_AFTER,on?"on":"off");
-    }catch(e){}
-  }
-  /* 與聖誕節模式同時只開一組：開元旦就關聖誕 */
-  if(on&&isOn()) setChristmas(false,true);
+  /* 自動期間手動開關只管這一次、不存選擇；非自動期間
+     存起來並標上季，舊的手動開啟不會擋住下一次
+     1/2 24:00 自動關閉 */
+  if(save&&FEST) FEST.saveManual("ny",!!on);
+  /* 與聖誕節模式同時只開一組：開元旦就關聖誕。自動
+     開啟元旦時 saveOther=false，聖誕只先關這一次 */
+  if(on&&isOn())
+    setChristmas(false,saveOther==null?save:saveOther);
   syncFestivalUI();
 }
 window.__setNewYearMode=setNewYear;
@@ -24783,40 +24843,34 @@ if(reduced&&window.MutationObserver){
 }
 syncFestivalUI();
 if(isOn()){ resizeSnow(); startSnow(); }
-/* 頁面開著跨過 2026/12/26 早上 6 點：自動關閉聖誕節模式；
-   之後手動重新開啟不受影響（只在跨過時間點時關這一次） */
-if(Date.now()<XMAS_UNTIL){
-  var xmasAutoClosed=false;
-  var xmasAutoClose=function(){
-    if(xmasAutoClosed||Date.now()<XMAS_UNTIL) return;
-    xmasAutoClosed=true;
-    if(isOn()) setChristmas(false,false);
+/* 頁面開著跨過自動開／關時間點（每年都一樣）：進入
+   自動期間就自動開啟該組（另一組先關這一次、手動紀錄
+   不動）；自動期間結束就自動關閉，另一組若有手動開啟
+   紀錄就恢復顯示。每 30 秒檢查一次 */
+if(FEST){
+  var festWas={xmas:FEST.info("xmas").inWin,
+               ny:FEST.info("ny").inWin};
+  var festSchedule=function(){
+    ["xmas","ny"].forEach(function(kind){
+      var inf=FEST.info(kind),was=festWas[kind];
+      festWas[kind]=inf.inWin;
+      if(inf.inWin&&!was){
+        if(kind==="xmas") setChristmas(true,false,false);
+        else setNewYear(true,false,false);
+      }else if(!inf.inWin&&was){
+        if(kind==="xmas"){
+          setChristmas(FEST.stateOn("xmas"),false,false);
+          if(!isOn()&&FEST.stateOn("ny"))
+            setNewYear(true,false,false);
+        }else{
+          setNewYear(FEST.stateOn("ny"),false,false);
+          if(!isNyOn()&&FEST.stateOn("xmas"))
+            setChristmas(true,false,false);
+        }
+      }
+    });
   };
-  setTimeout(xmasAutoClose,Math.min(XMAS_UNTIL-Date.now()+1000,2147483647));
-  setInterval(xmasAutoClose,30000);
-}
-/* 頁面開著跨過 2026/12/30 00:00：自動開啟元旦節慶
-   模式；跨過 2027/1/2 24:00 自動關閉（預覽期手動開啟
-   存的 V1 不擋自動關閉；結束後手動開啟存 V2 才維持）。
-   每 30 秒檢查一次 */
-if(Date.now()<NY_END){
-  var nyAutoStarted=Date.now()>=NY_START;
-  var nyAutoClosed=false;
-  var nySchedule=function(){
-    var now=Date.now();
-    if(!nyAutoStarted&&now>=NY_START){
-      nyAutoStarted=true;
-      if(!isNyOn()) setNewYear(true,false);
-    }
-    if(!nyAutoClosed&&now>=NY_END){
-      nyAutoClosed=true;
-      var savedNy=null;
-      try{ savedNy=window.localStorage.getItem(NY_KEY_AFTER); }
-      catch(e){}
-      if(isNyOn()&&savedNy!=="on") setNewYear(false,false);
-    }
-  };
-  setInterval(nySchedule,30000);
+  setInterval(festSchedule,30000);
 }
 })();
 </script>
