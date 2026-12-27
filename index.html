@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v470">
+<meta name="app-version" content="v471">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,17 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v471 同步同事版注意（boss 定案預設筆錄雲端同步）：
+     只改 index.html，manifest／圖示／sw.js 不用動，
+     後端不用改（沿用既有 Apps Script syncAll／get，
+     settings.q6Templates）。開發者在範本導入設定改
+     預設／服務區範本按「確定」，先套用本機，再帶
+     開發者密碼送雲端儲存並抓回核對，成功跳
+     「已儲存並同步同事」；失敗明講未同步、保留
+     待同步標記，下次進範本設定按確定重送。同事
+     開頁、切回前景（60 秒節流）自動抓雲端範本
+     套用問題六，本機快取一份離線先用；個人範本
+     照舊只存自己手機、不上雲。封面版號 v471。
      v470 同步同事版注意（boss 截圖要求問題一國道1號
      「輔助車道」旁邊新增「其他」手動輸入）：只改
      index.html，manifest／圖示／sw.js 不用動，後端
@@ -514,8 +525,9 @@ window.addEventListener("appinstalled",function(){
    筆錄）；抓不到版號不亂猜，維持「檢查更新」／「檢查失敗」。
    加入桌面視窗（v444，boss 要求不要說明）：打開直接問「加入桌面嗎？」，視窗只剩圖示、這一句和「好，加入／先不用」兩顆按鈕（按「先不用」就留在網頁版繼續用），不放任何說明文字、不跳瀏覽器選單教學；按「好，加入」直接跳系統確認加入，系統沒給確認視窗（App 內嵌畫面等）就直接開正式網頁加入，iPhone 只出現紅色箭頭指分享圖示；只跳第一、二次，按「先不用」兩次或真的安裝完成後不再主動跳出，按了「好，加入」但沒裝成功下次還會跳；彈孔動畫 v443 已整段拿掉，按任何按鈕都不出現。v446 下載設定改跟濟州記帳手帳同一套（根目錄真檔案 manifest.json＋icon-192.png＋icon-512.png，見 head 說明）：之前 manifest 被壓成 data: 內嵌、圖示 404，按「好，加入」不像手帳那樣跳系統下載鍵；同步同事版必須把這三個檔案上傳到 repo 根目錄並實開確認 200。v447 安裝鍵再修：拿掉 service worker（跟手帳一樣沒有，舊註冊自動解除）、打開先等系統安裝鍵準備好才跳問句（最多等約 35 秒）、按「好，加入」還沒準備好就等到準備好再按一次跳安裝（不再只等 6 秒就剩選單文字）；iPhone 一樣跳「加入桌面嗎？」好，加入／先不用，蘋果不開放網頁直接跳安裝鍵，按「好，加入」出現紅色箭頭＋「按分享圖示 → 加入主畫面」照著按加入。v448 修卡住（boss 實測三星瀏覽器卡「準備中…」超久）：按「好，加入」最多等 6 秒，等不到系統安裝鍵就直接出現選單步驟（三星瀏覽器不等、直接給步驟），不再無限等；打開問句最多等 3 秒就跳，不再等 35 秒。
    同事可切換時段、填表與新增自己的個人範本。
-   預覽只記在本次開啟期間；問題六預設／服務區範本用內建範本，
-   開發者模式改主線／服務區只套用在本次開啟期間，關閉後恢復預設；
+   預覽只記在本次開啟期間；問題六預設／服務區範本
+   開發者改完按確定存雲端（v471），同事開頁自動套用，
+   雲端還沒有就用內建範本；
    個人範本是例外：存在這支手機的瀏覽器（localStorage），
    每位同事各自新增自己習慣的版本，下次打開還在、不互相共用 */
 var themePreviewOverride=null;
@@ -4851,7 +4863,7 @@ html.ny-on .ny-greet{display:flex}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v470</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v471</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -4899,7 +4911,7 @@ html.ny-on .ny-greet{display:flex}
 </div>
 <!-- 開發者模式：封面汽車連按三下直接輸開發者密碼才開啟：
      問題六範本導入設定
-     （主線／服務區改完按確定只套用在本次開啟期間，關閉後恢復預設；
+     （主線／服務區改完按確定儲存雲端、同步同事；
      個人範本按確定存在這支手機，下次打開還在） -->
 <div class="dev-back hidden" id="devModeBack">
   <div class="dev-card dev-menu-card" role="dialog" aria-modal="true" aria-label="開發者功能">
@@ -5117,7 +5129,7 @@ html.ny-on .ny-greet{display:flex}
 </div>
 <!-- 問題六範本導入設定：近全螢幕，一進去先選主線／服務區／個人，
      進到該組後第一個是新增範本，範本自由新增、刪減與改字，
-     按「確定」套用到問題六（主線／服務區只在本次開啟期間，
+     按「確定」套用到問題六（主線／服務區存雲端同步同事，
      個人範本存在這支手機），取消不套用；
      內容裡的【對方車號】【第三台車號】【車距】【停車位置】套用時自動帶入；
      點範本內容框跳全螢幕大文字框編輯（見 devEditBack） -->
@@ -5720,8 +5732,15 @@ html.ny-on .ny-greet{display:flex}
       </div>
     </div>
     <ul class="changelog-list">
-      <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v470</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+            <li class="changelog-item is-latest">
+        <div class="changelog-head"><span class="changelog-ver">v471</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <p class="cl-brief"><span class="nb">預設範本改完按確定</span><span class="nb">儲存並同步同事</span>。</p>
+        <ul class="cl-detail">
+          <li>開發者在範本導入設定修改預設／服務區範本，按「確定」後儲存到雲端並同步同事，不再只在本次開啟有效；同事重新整理或切回頁面後自動套用新版範本。儲存成功會跳「已儲存並同步同事」，失敗會明講還沒同步成功、再按一次確定重送。個人範本照舊只存自己手機。封面版號同步 v471。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v470</span><span class="changelog-date">2026/12/27</span></div>
         <p class="cl-brief"><span class="nb">輔助車道旁新增其他</span><span class="nb">可手動輸入事故位置</span>。</p>
         <ul class="cl-detail">
           <li>問題一國道1號公里數下方快速選項「輔助車道」右邊新增「其他」，點了展開「其他事故位置」手動輸入欄並開鍵盤，不自動跳題，手打內容帶入預覽／PDF 問題一公里數後方註記與檔名地點，問題六照舊套主線版。封面版號同步 v470。</li>
@@ -5732,13 +5751,6 @@ html.ny-on .ny-greet{display:flex}
         <p class="cl-brief"><span class="nb">聖誕元旦每年自動開閉</span><span class="nb">灰字標明時段</span>。</p>
         <ul class="cl-detail">
           <li>節慶時段每年都一樣自動開閉：聖誕每年 12/23 00:00 自動開啟、12/26 24:00 自動關閉；元旦每年 12/30 00:00 自動開啟、1/2 24:00 自動關閉，年年循環，頁面開著跨過時間點也會自動開／關。開發者模式「節慶」聖誕與元旦兩列下方灰字標明自動開閉時段，完整詞組不斷句。自動期間每次打開都先開啟（手動關掉只關這一次），非自動期間手動開關記住到下一次自動期間結束。封面版號同步 v469。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v468</span><span class="changelog-date">2026/12/27</span></div>
-        <p class="cl-brief"><span class="nb">元旦節慶正式排程</span><span class="nb">12/30 自動開</span><span class="nb">1/2 24:00 自動關</span>。</p>
-        <ul class="cl-detail">
-          <li>元旦節慶預覽定案，正式加進開發者模式「節慶」：2026/12/30 00:00 自動開啟、2027/1/2 24:00 自動關閉，封面與封底煙火、國旗小牌、彩旗串一起出現或消失，內頁保持乾淨；頁面開著跨過時間點也會自動開／關。12/30 前同事版維持平常版面，自動開啟期間每次打開都先開啟（在「節慶」手動關掉只關這一次），結束後恢復平常版面，之後在「節慶」手動開啟才記住。封面版號同步 v468。</li>
         </ul>
       </li>
     </ul>
@@ -23692,8 +23704,8 @@ document.getElementById("btnCoverStart").onclick=startFromCover;
    開發者模式裡面是問題六範本導入設定：
    範本用內建範本（預設 6 組／
    服務區 5 組）；預設／服務區範本自由新增、刪減與改字，
-   按「確定」套用到問題六，只在本次開啟期間有效，
-   關閉頁面後恢復預設（取消不套用） */
+   按「確定」套用到問題六並存雲端同步同事
+   （v471，取消不套用） */
 var themePickBack=document.getElementById("themePickBack");
 var devModeBack=document.getElementById("devModeBack");
 var devTplBack=document.getElementById("devTplBack");
@@ -23833,8 +23845,9 @@ document.addEventListener("keydown",function(e){
 /* 問題六範本導入設定：編輯先放暫存，按「確定」才寫回
    Q6_STORY_TEMPLATES／Q6_SERVICE_STORY_TEMPLATES／
    Q6_PERSONAL_TEMPLATES 連動問題六，取消或關閉不套用；
-   主線／服務區只在本次開啟期間有效，個人範本按確定後
-   存在這支手機的瀏覽器（savePersonalTemplates），下次打開還在。
+   主線／服務區按確定存雲端同步同事（v471，見
+   syncCloudTemplates），個人範本按確定後存在這支手機
+   的瀏覽器（savePersonalTemplates），下次打開還在。
    內容裡的自動帶入欄位在編輯畫面顯示為
    【對方車號】等好懂的寫法，寫回時換成內部 {opp} 佔位 */
 var DEV_TPL_MAX=15; /* 每組上限，避免問題六按鈕多到塞不下 */
@@ -23866,6 +23879,8 @@ var devTplView=null;      /* null=先選分類；"main"／"service"／"personal"
 var devTplDirty=false;    /* 編輯中已改過 */
 var devTplPersonalOnly=false; /* 同事從問題六進個人範本：鎖在個人組，
    不能切到主線／服務區修改（程序保護） */
+var devTplInitialSig=""; /* 開啟範本設定時主線／服務區簽名，
+   按確定時沒改就不重送雲端，避免舊頁面蓋掉雲端新版 */
 function devTplGroupMeta(g){
   if(g==="main")
     return {title:"預設範本（追撞）",titleMain:"預設範本",titleSub:"（追撞）",
@@ -23876,7 +23891,7 @@ function devTplGroupMeta(g){
   return {title:"服務區範本（倒車／車門）",titleMain:"服務區範本",
        titleSub:"（倒車／車門）",add:"＋ 新增服務區範本"};
 }
-var DEV_TPL_MSG_GENERAL="預設／服務區修改只在本次開啟期間；"
+var DEV_TPL_MSG_GENERAL="預設／服務區改完按「確定」會儲存並同步同事；"
   +"個人範本按「確定」後存在這支手機，下次打開還在。";
 var DEV_TPL_MSG_PERSONAL="個人範本按「確定」後存在這支手機的瀏覽器，"
   +"下次用同一個瀏覽器打開還在；清除瀏覽資料會消失。"
@@ -23999,8 +24014,12 @@ function openDevTpl(view){
      按新增／管理直接進個人組 */
   devTplView=view||null;
   devTplDirty=false;
+  devTplInitialSig=cloudTplSig(devTplStaged.main,devTplStaged.service);
   devTplMsg(devTplView==="personal"
-    ? DEV_TPL_MSG_PERSONAL : DEV_TPL_MSG_GENERAL);
+    ? DEV_TPL_MSG_PERSONAL
+    : (cloudTplSyncPending()
+      ? "上次預設／服務區範本還沒同步成功，按「確定」會再儲存並同步同事。"
+      : DEV_TPL_MSG_GENERAL));
   renderDevTplBody();
   var body=document.getElementById("devTplBody");
   if(body) body.scrollTop=0;
@@ -24033,7 +24052,7 @@ if(btnDevTplReset) btnDevTplReset.onclick=function(){
   var body=document.getElementById("devTplBody");
   if(body) body.scrollTop=0;
   devTplDirty=true;
-  devTplMsg("已恢復預設／服務區範本（個人範本不動），按「確定」後套用到問題六。");
+  devTplMsg("已恢復預設／服務區範本（個人範本不動），按「確定」後儲存並同步同事。");
 };
 var devTplBody=document.getElementById("devTplBody");
 if(devTplBody){
@@ -24192,8 +24211,8 @@ if(btnDevTplOk) btnDevTplOk.onclick=function(){
       return;
     }
   }
-  /* 驗證通過就套用新範本到問題六：主線／服務區只在本次
-     開啟期間，個人範本另外存進這支手機，下次打開還在 */
+  /* 驗證通過就套用新範本到問題六：主線／服務區存雲端
+     同步同事（v471），個人範本存進這支手機，下次打開還在 */
   if(devUnlocked()){
     replaceTplList(Q6_STORY_TEMPLATES,
       stagedTplForApply(devTplStaged.main));
@@ -24204,8 +24223,12 @@ if(btnDevTplOk) btnDevTplOk.onclick=function(){
     stagedTplForApply(devTplStaged.personal));
   var personalSaved=savePersonalTemplates();
   if(devTplView==="personal") q6TemplateTab=1;
+  var tplChanged=devUnlocked()
+    && (cloudTplSig(devTplStaged.main,devTplStaged.service)
+        !==devTplInitialSig || cloudTplSyncPending());
   closeDevTpl();
   refreshTplCounts();
+  if(tplChanged) syncCloudTemplates();
   if(!personalSaved)
     showNotice("個人範本未存進手機",
       "這支手機目前無法儲存個人範本（可能在無痕／私密瀏覽），"
@@ -24229,6 +24252,136 @@ function refreshTplCounts(){
   /* 若正停在問題六肇事經過，立即重繪讓範本按鈕換成新的一組 */
   if(mode==="step" && currentId==="q6_story") render();
 }
+
+
+/* 預設／服務區範本雲端同步（v471，boss 定案：開發者改完
+   按確定要儲存、同步同事）：沿用既有 Apps Script 後端
+   syncAll／get，範本存 settings.q6Templates（main／
+   service 兩組，內部佔位寫法 {opp} 等）。寫入帶開發者
+   密碼給後端驗證（非 personnelOnly 的 syncAll 後端
+   本來就驗 devPin），寫完抓回 get 核對一致才算同步
+   成功；失敗不假裝，跳訊息明講並留待同步標記，下次
+   進範本設定按確定重送。同事開頁先套本機快取、再抓
+   雲端最新版套用問題六，切回前景也會再抓（60 秒
+   節流），不用等更新版號。個人範本不上雲，照舊只存
+   自己手機。雲端還沒有範本（settings 為空）就維持
+   內建範本，不自動上傳 */
+var CLOUD_TPL_KEY="traffic-record-cloud-templates-v1";
+var CLOUD_TPL_PENDING_KEY="traffic-record-cloud-templates-pending-v1";
+var cloudTplLastFetch=0;
+var cloudTplFetching=false;
+function cloudTplSig(main,service){
+  try{ return JSON.stringify([main||[],service||[]]); }
+  catch(e){ return ""; }
+}
+function cleanCloudTplList(list){
+  if(!Array.isArray(list)) return null;
+  var out=[];
+  for(var i=0;i<list.length && out.length<DEV_TPL_MAX;i++){
+    var t=list[i];
+    if(!t || typeof t.label!=="string" || typeof t.text!=="string")
+      continue;
+    var label=t.label.trim().slice(0,8), text=t.text.trim().slice(0,3000);
+    if(label && text) out.push({label:label,text:text});
+  }
+  return out;
+}
+function cloudTplFromResponse(res){
+  if(!res || res.ok===false) return null;
+  var box=(res.settings && res.settings.q6Templates)
+    || (res.data && res.data.q6Templates) || res.q6Templates || null;
+  if(!box) return null;
+  var main=cleanCloudTplList(box.main);
+  var service=cleanCloudTplList(box.service);
+  if(!main || !service) return null;
+  return {main:main,service:service,
+    updatedAt:String(box.updatedAt||"")};
+}
+function cacheCloudTemplates(tpl){
+  try{
+    window.localStorage.setItem(CLOUD_TPL_KEY,JSON.stringify(tpl));
+  }catch(e){}
+}
+function applyCloudTemplates(tpl){
+  if(!tpl) return false;
+  var before=cloudTplSig(Q6_STORY_TEMPLATES,Q6_SERVICE_STORY_TEMPLATES);
+  replaceTplList(Q6_STORY_TEMPLATES,tpl.main);
+  replaceTplList(Q6_SERVICE_STORY_TEMPLATES,tpl.service);
+  cacheCloudTemplates(tpl);
+  if(cloudTplSig(Q6_STORY_TEMPLATES,Q6_SERVICE_STORY_TEMPLATES)!==before)
+    refreshTplCounts();
+  return true;
+}
+function loadCachedCloudTemplates(){
+  try{
+    var raw=window.localStorage.getItem(CLOUD_TPL_KEY);
+    if(!raw) return;
+    var tpl=cloudTplFromResponse({settings:{q6Templates:JSON.parse(raw)}});
+    if(tpl) applyCloudTemplates(tpl);
+  }catch(e){}
+}
+function cloudTplSyncPending(){
+  try{ return !!window.localStorage.getItem(CLOUD_TPL_PENDING_KEY); }
+  catch(e){ return false; }
+}
+function setCloudTplSyncPending(on){
+  try{
+    if(on) window.localStorage.setItem(CLOUD_TPL_PENDING_KEY,"1");
+    else window.localStorage.removeItem(CLOUD_TPL_PENDING_KEY);
+  }catch(e){}
+}
+function fetchCloudTemplates(force){
+  var now=Date.now();
+  if(cloudTplFetching) return;
+  if(!force && now-cloudTplLastFetch<60000) return;
+  cloudTplFetching=true;
+  cloudTplLastFetch=now;
+  cloudPost({action:"get"}).then(function(res){
+    cloudTplFetching=false;
+    var tpl=cloudTplFromResponse(res);
+    /* 本機有待同步的新版時不被雲端舊版蓋掉 */
+    if(tpl && !cloudTplSyncPending()) applyCloudTemplates(tpl);
+  }).catch(function(){ cloudTplFetching=false; });
+}
+function syncCloudTemplates(){
+  var tpl={main:devTplClone(Q6_STORY_TEMPLATES,false),
+    service:devTplClone(Q6_SERVICE_STORY_TEMPLATES,false),
+    updatedAt:new Date().toISOString()};
+  var devPin=(window.__devPin && window.__devPin())||"";
+  setCloudTplSyncPending(true);
+  cacheCloudTemplates(tpl);
+  showNotice("範本儲存中","正在儲存預設／服務區範本並同步同事，請稍候。");
+  /* 先抓目前 settings 合併，避免蓋掉後端其他設定 */
+  cloudPost({action:"get"}).then(function(cur){
+    var settings=(cur && cur.settings && typeof cur.settings==="object")
+      ? Object.assign({},cur.settings) : {};
+    settings.q6Templates=tpl;
+    return cloudPost({action:"syncAll",devPin:devPin,
+      settings:settings,templates:tpl});
+  }).then(function(res){
+    if(!res || res.ok===false) throw new Error("sync rejected");
+    return cloudPost({action:"get"});
+  }).then(function(res){
+    var saved=cloudTplFromResponse(res);
+    if(!saved
+        || cloudTplSig(saved.main,saved.service)
+           !==cloudTplSig(tpl.main,tpl.service))
+      throw new Error("sync not verified");
+    setCloudTplSyncPending(false);
+    applyCloudTemplates(saved);
+    showNotice("已儲存並同步同事",
+      "預設／服務區範本已存到雲端，同事重新整理或切回頁面後就會套用新版。");
+  }).catch(function(){
+    showNotice("範本還沒同步成功",
+      "這次修改已先套用在這支手機，但雲端儲存沒有成功，同事那邊還不會變。請確認網路後，再進範本導入設定按一次「確定」重送。");
+  });
+}
+loadCachedCloudTemplates();
+fetchCloudTemplates(true);
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden) fetchCloudTemplates(false);
+});
+window.addEventListener("focus",function(){ fetchCloudTemplates(false); });
 
 setInterval(function(){ applyDayNightTheme(); },20000);
 document.addEventListener("visibilitychange",function(){
