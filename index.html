@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v469">
+<meta name="app-version" content="v470">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,18 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v470 同步同事版注意（boss 截圖要求問題一國道1號
+     「輔助車道」旁邊新增「其他」手動輸入）：只改
+     index.html，manifest／圖示／sw.js 不用動，後端
+     不用改。國道1號公里數下方快速選項最後一顆
+     「輔助車道」右邊新增「其他」，點了同國道8號
+     「其他」展開「其他事故位置」手動輸入欄、開
+     鍵盤，不自動跳題；手打內容帶入預覽／PDF
+     問題一公里數後方註記、問題選單事故位置、
+     傷者同步事故地點與 PDF／雲端檔名地點，問題六
+     照舊套主線版。「其他」與手打內容在國道1號／
+     8號之間切換保留不清除；再點其他快速選項改選
+     照舊。封面版號 v470。
      v469 同步同事版注意（boss 定案節慶時段每年都一樣
      自動開閉）：只改 index.html，manifest／圖示／sw.js
      不用動，後端不用改。聖誕每年 12/23 00:00 自動開啟、
@@ -1170,6 +1182,10 @@ h1.step-title{font-size:clamp(21px,5.4vw,28px);line-height:1.26;margin:5px 0 3px
    半欄裡有打勾框＋七個字，原尺寸擠不下、「服務區」掉到第二行；
    字級、打勾框與間距隨螢幕寬度一起收一點，七個字完整同一行，
    不換行也不截斷（同排入口／出口匝道等一起收，整排字級一致） */
+/* 國道1號選了方向只留同向仁德服務區共七顆：服務區獨占一整列，
+   後面入口／出口、加速／減速、輔助車道／其他兩兩並排，
+   「其他」永遠在「輔助車道」右邊（未選方向八顆照舊兩兩並排） */
+.field[data-field-id="q1_km"] .options.quick-options .opt.wide{grid-column:1/-1}
 .field[data-field-id="q1_km"] .options.quick-options .opt{
   padding:7px clamp(4px,1.5vw,8px);gap:clamp(4px,1.5vw,7px);
   font-size:clamp(13.5px,4.3vw,16.5px);white-space:nowrap}
@@ -4835,7 +4851,7 @@ html.ny-on .ny-greet{display:flex}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v469</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v470</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5705,7 +5721,14 @@ html.ny-on .ny-greet{display:flex}
     </div>
     <ul class="changelog-list">
       <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v469</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v470</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <p class="cl-brief"><span class="nb">輔助車道旁新增其他</span><span class="nb">可手動輸入事故位置</span>。</p>
+        <ul class="cl-detail">
+          <li>問題一國道1號公里數下方快速選項「輔助車道」右邊新增「其他」，點了展開「其他事故位置」手動輸入欄並開鍵盤，不自動跳題，手打內容帶入預覽／PDF 問題一公里數後方註記與檔名地點，問題六照舊套主線版。封面版號同步 v470。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v469</span><span class="changelog-date">2026/12/27</span></div>
         <p class="cl-brief"><span class="nb">聖誕元旦每年自動開閉</span><span class="nb">灰字標明時段</span>。</p>
         <ul class="cl-detail">
           <li>節慶時段每年都一樣自動開閉：聖誕每年 12/23 00:00 自動開啟、12/26 24:00 自動關閉；元旦每年 12/30 00:00 自動開啟、1/2 24:00 自動關閉，年年循環，頁面開著跨過時間點也會自動開／關。開發者模式「節慶」聖誕與元旦兩列下方灰字標明自動開閉時段，完整詞組不斷句。自動期間每次打開都先開啟（手動關掉只關這一次），非自動期間手動開關記住到下一次自動期間結束。封面版號同步 v469。</li>
@@ -5716,15 +5739,6 @@ html.ny-on .ny-greet{display:flex}
         <p class="cl-brief"><span class="nb">元旦節慶正式排程</span><span class="nb">12/30 自動開</span><span class="nb">1/2 24:00 自動關</span>。</p>
         <ul class="cl-detail">
           <li>元旦節慶預覽定案，正式加進開發者模式「節慶」：2026/12/30 00:00 自動開啟、2027/1/2 24:00 自動關閉，封面與封底煙火、國旗小牌、彩旗串一起出現或消失，內頁保持乾淨；頁面開著跨過時間點也會自動開／關。12/30 前同事版維持平常版面，自動開啟期間每次打開都先開啟（在「節慶」手動關掉只關這一次），結束後恢復平常版面，之後在「節慶」手動開啟才記住。封面版號同步 v468。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v467</span><span class="changelog-date">2026/12/27</span></div>
-        <p class="cl-brief"><span class="nb">封底右上加煙火</span><span class="nb">國旗再大</span><span class="nb">分享鈕手指</span><span class="nb">查看預覽不再切到</span>。</p>
-        <ul class="cl-detail">
-          <li>元旦節慶預覽封底右上天空（放大國旗與右邊藍煙火之間）加一朵金色小煙火，動畫與其他煙火同款明顯綻放，不擋標題與按鈕；封底上方彩旗串正中間的國旗再大一點。</li>
-          <li>封底黃色分享提醒版面縮小（收邊距），字體大小不變；「分享即上傳雲端」按鈕右邊加向左指的手指動圖，一下一下往左戳指著分享鈕。</li>
-          <li>封底「查看預覽」格子還是被切到修好：選項面板改照海報實際寬度（扣底部預留）等比縮放、整組上移、高度放寬，間距、按鈕與黃色提醒收緊，提醒的箭頭不再單獨換一行；常態分享、返回填寫、查看預覽三顆完整露出不用捲，平常版與元旦版封底都一樣。封面版號同步 v467。</li>
         </ul>
       </li>
     </ul>
@@ -5843,10 +5857,11 @@ var CARRIED_KEYS=["handle_place","handle_interchange","handle_interchange_other"
 /* 問題一公里數下方快速選項依國道分兩組：
    國道1號依方向只留同向仁德服務區（選北向刪南向仁德服務區、選南向刪北向
    仁德服務區；方向未選時兩顆都留），加入口／出口匝道、加速／減速／輔助車道，
-   國道8號六顆（內側／外側／右轉／加速／減速車道，最後一顆「其他」點了
-   展開手動輸入事故位置註記、開鍵盤，不自動跳題；國道1號不放「其他」）；
-   切換國道時清掉不相容的已選註記（加速／減速車道兩組共通、保留；
-   國道8號選的「其他」切回國道1號一併清掉）。
+   最後一顆「其他」在「輔助車道」旁邊（v470 boss 要求新增）；
+   國道8號六顆（內側／外側／右轉／加速／減速車道，最後一顆「其他」）。
+   兩條國道的「其他」點了都展開手動輸入事故位置註記、開鍵盤，
+   不自動跳題；切換國道時清掉不相容的已選註記（加速／減速車道、
+   「其他」與手打內容兩組共通、保留）。
    快速選項→問題六連動：南向／北向仁德服務區帶服務區版，
    其餘（匝道、各車道、「其他」手動註記、未選快速選項但已選
    國道1號／8號）一律帶主線版，並把事故位置車道自動帶入
@@ -5855,7 +5870,7 @@ var CARRIED_KEYS=["handle_place","handle_interchange","handle_interchange_other"
    選服務區套服務區範本，選國道1號或8號套預設範本；
    回去改問題一事故地點，問題六版別跟著改。 */
 var Q1_SPOTS_HWY1=["南向仁德服務區","北向仁德服務區","入口匝道","出口匝道",
-  "加速車道","減速車道","輔助車道"];
+  "加速車道","減速車道","輔助車道","其他"];
 var Q1_SPOTS_HWY8=["內側車道","外側車道","右轉車道","加速車道","減速車道","其他"];
 function q1SpotValuesForHighway(highway,dir){
   if(highway==="國道8號") return Q1_SPOTS_HWY8;
@@ -7352,11 +7367,12 @@ function buildSteps(){
      時間不設欄位：開頁自動帶入表頭，結束時間簽名確認時自動填上 */
   /* 問題一一頁：意識清醒・事故時間・國道・方向・公里數。
      公里數欄下方快速選項依國道切換（國道1號依方向只留同向
-     仁德服務區共六顆、國道8號六顆，見 Q1_SPOTS_*），點選打勾
+     仁德服務區共七顆、「輔助車道」旁邊「其他」手動輸入；
+     國道8號六顆，見 Q1_SPOTS_*），點選打勾
      帶入預覽地點後方註記；選南向／北向仁德服務區公里數自動
      帶入 335 並連動問題六服務區版，反過來北向／南向公里數
      打 335 也自動勾同向仁德服務區（見 syncQ1Spot335）；
-     國道8號「其他」展開手動註記欄；再點已選的快速選項可
+     兩條國道「其他」都展開手動註記欄；再點已選的快速選項可
      取消註記。切換國道或方向後不相容的已選註記直接清掉，
      問題六版別依新事故地點重新判定 */
   var q1Dirs = A.q1_highway==="國道8號" ? ["東向","西向"] : ["北向","南向"];
@@ -7396,7 +7412,10 @@ function buildSteps(){
       quickOtherLabel:"其他事故位置",quickOtherPlaceholder:"例：路肩",
       quickOptions:q1SpotValues.map(function(v){
         var o={label:v,value:v,target:"q1_spot"};
-        if(v==="南向仁德服務區"||v==="北向仁德服務區") o.fill="335";
+        if(v==="南向仁德服務區"||v==="北向仁德服務區"){
+          o.fill="335";
+          if(q1SpotValues.length%2===1) o.wide=true;
+        }
         if(v==="其他") o.other=true;
         return o;
       })})]);
@@ -8407,12 +8426,10 @@ function handlePlaceComplete(){
   return true;
 }
 /* 事故位置加註文字：表格問題一公里數後方，如「南向仁德服務區」「內側車道」；
-   國道8號選「其他」用手動輸入的註記，未選快速選項不加註；
-   與目前國道／方向不相容的註記（切換後殘留，含國道1號的「其他」與反向
-   仁德服務區）不顯示 */
+   國道1號／8號選「其他」都用手動輸入的註記，未選快速選項不加註；
+   與目前國道／方向不相容的註記（切換後殘留，如反向仁德服務區）不顯示 */
 function q1SpotText(){
-  if(A.q1_spot==="其他")
-    return A.q1_highway==="國道8號" ? (A.q1_spot_other||"") : "";
+  if(A.q1_spot==="其他") return A.q1_spot_other||"";
   if(q1SpotValuesForHighway(A.q1_highway,A.q1_dir).indexOf(A.q1_spot)>=0) return A.q1_spot;
   return "";
 }
@@ -9031,7 +9048,7 @@ function fieldHtml(f){
         ? (target!==f.id ? cur==="其他"
            : (!!cur && quickVals.indexOf(String(cur))<0))
         : String(cur==null?"":cur)===opt.value;
-      h+='<button type="button" class="opt'+(sel?" selected":"")
+      h+='<button type="button" class="opt'+(sel?" selected":"")+(opt.wide?" wide":"")
         +'" data-quick-option-for="'+f.id+'" data-target="'+target
         +'" data-value="'+esc(opt.value)+'" data-other="'+(opt.other?"1":"0")+'"'
         +(f.quickMulti?' data-quick-multi="1"':"")
@@ -12059,7 +12076,7 @@ function accidentLocationTextOfData(d){
   if(d.q1_km) parts.push(d.q1_km+"公里");
   var spot="";
   if(d.q1_spot==="其他")
-    spot=d.q1_highway==="國道8號" ? (d.q1_spot_other||"") : "";
+    spot=d.q1_spot_other||"";
   else if(q1SpotValuesForHighway(d.q1_highway,d.q1_dir).indexOf(d.q1_spot)>=0)
     spot=d.q1_spot;
   if(spot) parts.push(spot);
@@ -16002,7 +16019,7 @@ function accidentPlaceText(d){
   if(d.q1_km) parts.push(d.q1_km+"公里");
   var spot="";
   if(d.q1_spot==="其他")
-    spot=d.q1_highway==="國道8號" ? (d.q1_spot_other||"") : "";
+    spot=d.q1_spot_other||"";
   else if(q1SpotValuesForHighway(d.q1_highway,d.q1_dir).indexOf(d.q1_spot)>=0)
     spot=d.q1_spot;
   if(spot) parts.push(spot);
