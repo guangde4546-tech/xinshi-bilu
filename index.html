@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v471">
+<meta name="app-version" content="v472">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -57,6 +57,17 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v472 同步同事版注意（boss 截圖要求親閱簽名頁三格調整）：
+     只改 index.html，manifest／圖示／sw.js 不用動，
+     後端不用改。當事人親閱簽名頁「正確無誤簽名」
+     下方加灰字「（外出版逕行電子簽名）」，該格改與
+     上下兩格同款藍框深底、不再紅色；三格標題字體
+     放大約 2 倍（clamp 34px／11vw／54px，手機依
+     寬度縮放、最長「不簽名直接結束」一行不切字），
+     灰字同步放大（clamp 18px／5.9vw／26px）但小於
+     標題、最長灰字一行完整。已簽名時「（再按一次
+     即可重新簽名）」照舊另列一行。傷者簽名頁與
+     結束詢問頁字級不動。封面版號 v472。
      v471 同步同事版注意（boss 定案預設筆錄雲端同步）：
      只改 index.html，manifest／圖示／sw.js 不用動，
      後端不用改（沿用既有 Apps Script syncAll／get，
@@ -1356,13 +1367,23 @@ h1.step-title{font-size:clamp(21px,5.4vw,28px);line-height:1.26;margin:5px 0 3px
 .end-party-chip.done{background:#0e7a3d;box-shadow:0 3px 10px rgba(14,122,61,.38)}
 .end-party-chip.current{outline:2.5px solid var(--ink);outline-offset:2px}
 .end-party-chip .chip-state{font-weight:700;opacity:.92}
-/* 親閱簽名頁：開啟預覽表格／正確無誤簽名，兩顆大按鈕上下排，文字不重複說明 */
+/* 親閱簽名頁：開啟預覽表格／正確無誤簽名／不簽名直接結束三格上下排 */
 .sign-actions{display:grid;gap:10px;margin-top:12px}
 .sign-actions .btn-end{min-height:82px;padding:12px 16px;font-size:clamp(22px,5.8vw,27px);line-height:1.3}
 .sign-actions .btn-end small{display:block;margin-top:4px;font-size:14.5px;font-weight:600;opacity:.82}
 .sign-actions .btn-end small.print-note{color:var(--muted);opacity:1}
 .sign-actions .btn-end.primary small.print-note{color:#e8e8e8;opacity:.88}
 .sign-actions .btn-end.secondary{border-color:var(--accent);color:var(--accent)}
+/* 當事人親閱簽名三格（v472 boss 截圖要求）：標題放大約 2 倍
+   （原 clamp 22px／5.8vw／27px 的兩倍，窄手機下限降到 34px
+   讓最長「不簽名直接結束」7 字一行完整不切字，
+   字體較寬的手機也留邊距）；灰字同步
+   放大但小於標題，最長「（電腦版直接列印出來簽名）」一行完整。
+   只套當事人親閱頁，傷者簽名／結束詢問字級不動 */
+.sign-actions.sign-review-actions .btn-end{min-height:124px;padding:16px 10px;
+  font-size:clamp(34px,11vw,54px);line-height:1.25;white-space:nowrap}
+.sign-actions.sign-review-actions .btn-end small{margin-top:8px;
+  font-size:clamp(18px,5.9vw,26px);line-height:1.3;white-space:nowrap}
 /* 簽名處「不簽名直接結束」：手機／電腦都顯示，按下跳預覽最下方
    填上結束時間，按「確認」結束進封底分享，簽名欄維持空白 */
 .btn-print-unsigned{white-space:nowrap}
@@ -4863,7 +4884,7 @@ html.ny-on .ny-greet{display:flex}
     <button type="button" class="cover-cloud" id="btnCoverCloud" aria-label="雲端檔案：開啟雲端筆錄清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>雲端檔案</span></button>
     <button type="button" class="cover-changelog" id="btnCoverChangelog" aria-haspopup="dialog" aria-label="更新目錄：查看最近三個版本的更新內容"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1.3" fill="currentColor" stroke="none"/></svg><span>更新目錄</span></button>
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v471</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v472</p><p class="cover-credit-date">更新日期：2026/12/27</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -5733,7 +5754,14 @@ html.ny-on .ny-greet{display:flex}
     </div>
     <ul class="changelog-list">
             <li class="changelog-item is-latest">
-        <div class="changelog-head"><span class="changelog-ver">v471</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v472</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/27</span></div>
+        <p class="cl-brief"><span class="nb">親閱簽名三格字體放大</span><span class="nb">正確無誤不再紅色</span>。</p>
+        <ul class="cl-detail">
+          <li>當事人親閱簽名頁「正確無誤簽名」下方加灰字「（外出版逕行電子簽名）」，該格改與上下兩格同款藍框深底、不再紅色；開啟預覽表格／正確無誤簽名／不簽名直接結束三格標題字體放大約 2 倍，灰字同步放大但不比標題大，最長標題與灰字都一行完整不切字。封面版號同步 v472。</li>
+        </ul>
+      </li>
+      <li class="changelog-item">
+        <div class="changelog-head"><span class="changelog-ver">v471</span><span class="changelog-date">2026/12/27</span></div>
         <p class="cl-brief"><span class="nb">預設範本改完按確定</span><span class="nb">儲存並同步同事</span>。</p>
         <ul class="cl-detail">
           <li>開發者在範本導入設定修改預設／服務區範本，按「確定」後儲存到雲端並同步同事，不再只在本次開啟有效；同事重新整理或切回頁面後自動套用新版範本。儲存成功會跳「已儲存並同步同事」，失敗會明講還沒同步成功、再按一次確定重送。個人範本照舊只存自己手機。封面版號同步 v471。</li>
@@ -5744,13 +5772,6 @@ html.ny-on .ny-greet{display:flex}
         <p class="cl-brief"><span class="nb">輔助車道旁新增其他</span><span class="nb">可手動輸入事故位置</span>。</p>
         <ul class="cl-detail">
           <li>問題一國道1號公里數下方快速選項「輔助車道」右邊新增「其他」，點了展開「其他事故位置」手動輸入欄並開鍵盤，不自動跳題，手打內容帶入預覽／PDF 問題一公里數後方註記與檔名地點，問題六照舊套主線版。封面版號同步 v470。</li>
-        </ul>
-      </li>
-      <li class="changelog-item">
-        <div class="changelog-head"><span class="changelog-ver">v469</span><span class="changelog-date">2026/12/27</span></div>
-        <p class="cl-brief"><span class="nb">聖誕元旦每年自動開閉</span><span class="nb">灰字標明時段</span>。</p>
-        <ul class="cl-detail">
-          <li>節慶時段每年都一樣自動開閉：聖誕每年 12/23 00:00 自動開啟、12/26 24:00 自動關閉；元旦每年 12/30 00:00 自動開啟、1/2 24:00 自動關閉，年年循環，頁面開著跨過時間點也會自動開／關。開發者模式「節慶」聖誕與元旦兩列下方灰字標明自動開閉時段，完整詞組不斷句。自動期間每次打開都先開啟（手動關掉只關這一次），非自動期間手動開關記住到下一次自動期間結束。封面版號同步 v469。</li>
         </ul>
       </li>
     </ul>
@@ -11342,11 +11363,15 @@ document.getElementById("btnBackContinue").onclick=function(){
 function renderSign(step,steps){
   var sig=(parties[activePartyIndex]&&parties[activePartyIndex].signature)||"";
   var h='<div class="card"><h1 class="sr-only">親閱簽名</h1>';
-  h+='<div class="sign-actions">'
+  h+='<div class="sign-actions sign-review-actions">'
     +'<button type="button" class="btn btn-end secondary" id="btnOpenPreviewSign">'
     +'開啟預覽表格</button>'
-    +'<button type="button" class="btn primary btn-end" id="btnSignOpen">'
+    /* 正確無誤簽名（v472）：不再紅色，與上下兩格同款藍框深底；
+       標題下方灰字加「（外出版逕行電子簽名）」，
+       已簽名時重新簽名灰字照舊另列一行 */
+    +'<button type="button" class="btn btn-end secondary" id="btnSignOpen">'
     +'正確無誤簽名'
+    +'<small class="print-note">（外出版逕行電子簽名）</small>'
     +(sig ? '<small class="print-note">（再按一次即可重新簽名）</small>' : "")
     +'</button>'
     /* 不簽名直接結束：按下跳預覽最下面填結束時間，確認後封底分享；
