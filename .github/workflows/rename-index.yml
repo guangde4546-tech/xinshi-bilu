@@ -8,9 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -L --fail -o jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html https://github.com/guangde4546-tech/xinshi-bilu/releases/download/v513/jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html
-          git add jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html
-          grep -oE 'assets/[A-Za-z0-9._/-]*-v513[.]webp' jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html | sort -u || true
           if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
           git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
           pip install -q pillow
