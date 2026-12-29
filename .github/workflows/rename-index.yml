@@ -7,6 +7,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Download v541 release asset
+        run: gh release download v541 --pattern '*.html' --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
             git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
@@ -24,7 +28,7 @@ jobs:
                   continue
               ctx = s[max(0, m.start()-500):m.start()].lower()
               score = 0
-              for k, w in [('535', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
+              for k, w in [('541', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
                   if k in ctx: score += w
               if im.width == im.height: score += 30
               if im.width >= 512: score += 20
