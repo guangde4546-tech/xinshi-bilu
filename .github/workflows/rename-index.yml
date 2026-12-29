@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
+          curl -L -f -o jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html https://github.com/guangde4546-tech/xinshi-bilu/releases/download/v514/jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html && git add jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html && if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
           git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
           pip install -q pillow
           python3 - <<'PY'
@@ -24,7 +24,7 @@ jobs:
                   continue
               ctx = s[max(0, m.start()-500):m.start()].lower()
               score = 0
-              for k, w in [('513', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
+              for k, w in [('514', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
                   if k in ctx: score += w
               if im.width == im.height: score += 30
               if im.width >= 512: score += 20
