@@ -13,7 +13,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
-            git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
+            mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
             pip install -q pillow
             python3 - <<'PY'
           import re, base64, io, json
