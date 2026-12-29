@@ -8,43 +8,44 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          curl -L -o jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html https://github.com/guangde4546-tech/xinshi-bilu/releases/download/v532/jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html
           if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
-          git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
-          pip install -q pillow
-          python3 - <<'PY'
-          import re, base64, io, json
-          from PIL import Image
-          s = open('index.html', encoding='utf-8', errors='ignore').read()
-          cands = []
-          for m in re.finditer(r'data:image/(?:png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', s):
-              try:
-                  raw = base64.b64decode(m.group(1))
-                  im = Image.open(io.BytesIO(raw)); im.load()
-              except Exception:
-                  continue
-              ctx = s[max(0, m.start()-500):m.start()].lower()
-              score = 0
-              for k, w in [('514', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
-                  if k in ctx: score += w
-              if im.width == im.height: score += 30
-              if im.width >= 512: score += 20
-              elif im.width >= 192: score += 10
-              print('candidate', im.size, score)
-              cands.append((score, im.width, im.convert('RGBA')))
-          cands = [c for c in cands if c[1] >= 512]
-          cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
-          assert cands, 'no icon candidate'
-          im = cands[0][2]
-          print('chosen', im.size, cands[0][0])
-          im.resize((512,512)).save('icon-512.png')
-          im.resize((192,192)).save('icon-192.png')
-          im.resize((180,180)).save('apple-touch-icon.png')
-          manifest = {'name': '交通事故談話紀錄表', 'short_name': '談話紀錄', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#16324a', 'theme_color': '#16324a', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}
-          open('manifest.json','w',encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=2))
-          PY
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add index.html manifest.json icon-192.png icon-512.png apple-touch-icon.png
-          git commit -m 'Rename uploaded html to index.html and extract PWA icons'
-          git push
+            git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
+            pip install -q pillow
+            python3 - <<'PY'
+            import re, base64, io, json
+            from PIL import Image
+            s = open('index.html', encoding='utf-8', errors='ignore').read()
+            cands = []
+            for m in re.finditer(r'data:image/(?:png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=]+)', s):
+                try:
+                    raw = base64.b64decode(m.group(1))
+                    im = Image.open(io.BytesIO(raw)); im.load()
+                except Exception:
+                    continue
+                ctx = s[max(0, m.start()-500):m.start()].lower()
+                score = 0
+                for k, w in [('532', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
+                    if k in ctx: score += w
+                if im.width == im.height: score += 30
+                if im.width >= 512: score += 20
+                elif im.width >= 192: score += 10
+                print('candidate', im.size, score)
+                cands.append((score, im.width, im.convert('RGBA')))
+            cands = [c for c in cands if c[1] >= 512]
+            cands.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            assert cands, 'no icon candidate'
+            im = cands[0][2]
+            print('chosen', im.size, cands[0][0])
+            im.resize((512,512)).save('icon-512.png')
+            im.resize((192,192)).save('icon-192.png')
+            im.resize((180,180)).save('apple-touch-icon.png')
+            manifest = {'name': '交通事故談話紀錄表', 'short_name': '談話紀錄', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#16324a', 'theme_color': '#16324a', 'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}
+            open('manifest.json','w',encoding='utf-8').write(json.dumps(manifest, ensure_ascii=False, indent=2))
+            PY
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add index.html manifest.json icon-192.png icon-512.png apple-touch-icon.png
+            git commit -m 'Rename uploaded html to index.html and extract PWA icons'
+            git push
           fi
