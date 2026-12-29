@@ -7,13 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download v541 release asset
-        run: gh release download v541 --pattern '*.html' --clobber
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
           if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
-            mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
+            git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
             pip install -q pillow
             python3 - <<'PY'
           import re, base64, io, json
