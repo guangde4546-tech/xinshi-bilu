@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -L -f -o jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html https://github.com/guangde4546-tech/xinshi-bilu/releases/download/v514/jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html && git add jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html && if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
+          if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
           git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
           pip install -q pillow
           python3 - <<'PY'
