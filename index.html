@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#040b1e">
 <!-- 本頁版號：封面「檢查更新」向伺服器重抓本頁時讀這個 meta 比對，
      與封面左下署名版號同步改 -->
-<meta name="app-version" content="v513">
+<meta name="app-version" content="v514">
 <!-- 加入桌面的下載設定（v446，改跟濟州記帳手帳同一套，
      手帳在 boss 手機按「好，加入」會跳系統下載鍵、筆錄
      一直不跳，差別就在這裡）：manifest 與圖示用網站
@@ -59,6 +59,15 @@
      assets/sw.js（解除舊註冊的清除版，見下方 script
      說明），或直接刪掉根目錄 sw.js。上傳後實開
      manifest.json 確認內容是「新市筆錄」（v449 改名）再回報。
+     v514 全螢幕打字新增「關閉」按鍵（boss 定案「這邊
+     需要新增一個關閉的按鍵」，截圖肇事經過情形全螢幕
+     打字畫面）：只改 index.html，manifest／圖示／sw.js
+     不用動，後端不用改；聯單照舊同事版隱藏、私有版
+     顯示。肇事經過、補充意見、傷者經過等全螢幕打字
+     畫面下方改「關閉／清除／完成」三顆：關閉只關編輯
+     區、留在本頁不跳下一題（文字打字時已即時同步回
+     欄位，關閉不遺失，同電腦鍵盤 Esc），清除、完成
+     照舊。封面版號 v514、更新日期 2026/12/30。
      v513 電腦版開啟加速（boss 回報「電腦板開筆錄都
      要好久」）：同步同事版時連新圖一起上傳——
      assets/cover-cec0491-night/day/afternoon-v513.webp、
@@ -4041,7 +4050,8 @@ html.reg-hidden .cloud-tabs{display:none!important}
   font-size:21px;line-height:1.7;padding:14px}
 /* 全螢幕打字：點多行文字欄位（肇事經過、補充意見、傷者經過等）
    跳出整片大文字框，高度跟著 visualViewport 貼齊鍵盤上方；
-   下方「清除／完成」兩顆大按鈕，完成關閉並跳下一個問題 */
+   下方「關閉／清除／完成」三顆大按鈕（v514 新增關閉：
+   只關編輯區留在本頁、不跳下一題），完成關閉並跳下一個問題 */
 .fs-edit-back{position:fixed;left:0;right:0;top:var(--story-vv-top,0px);
   height:var(--story-vvh,100dvh);max-width:760px;margin:0 auto;z-index:150;
   display:flex;flex-direction:column;background:var(--card);color:var(--ink);
@@ -4062,6 +4072,7 @@ html.reg-hidden .cloud-tabs{display:none!important}
   border-width:2.5px}
 .fs-edit-foot{display:flex;gap:10px;flex:0 0 auto;margin-top:12px}
 .fs-edit-foot .btn{min-height:60px;font-size:20px;font-weight:800}
+.fs-edit-close{flex:1 1 0}
 .fs-edit-clear{flex:1 1 0;color:var(--danger)}
 .fs-edit-foot .fs-edit-done{flex:1.6 1 0}
 @media (orientation:landscape) and (max-height:500px){
@@ -6189,7 +6200,7 @@ html:not(.reg-hidden) .cl-colleague-only{display:none!important}
     <button type="button" class="cover-guide" id="btnCoverGuide" aria-haspopup="dialog" aria-label="使用說明：文字圖片、影片、防竄改與加入桌面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg><span>使用說明</span></button>
     <!-- 當事人登記聯單：封面左上第三排（使用說明下方），先輸進入密碼、點選詢問人再逐頁問姓名車號電話，自動填入聯單（v479） -->
     <button type="button" class="cover-reg" id="btnCoverReg" aria-haspopup="dialog" aria-label="當事人登記聯單：先輸入密碼、先問是否打上事故編號、點選填表人，再填姓名車號電話自動產生聯單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>當事人登記聯單</span></button>
-    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v513</p><p class="cover-credit-date">更新日期：2026/12/30</p></div></div>
+    <div class="cover-credit"><div class="cover-credit-lines"><p>警員李廣德製作 v514</p><p class="cover-credit-date">更新日期：2026/12/30</p></div></div>
     <div class="cover-lights" aria-hidden="true"><i class="cl-wash cl-wash-red"></i><i class="cl-wash cl-wash-blue"></i><i class="cl-red"></i><i class="cl-blue"></i></div>
     <div class="cover-smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="cover-car-tap" id="coverCarTap" aria-hidden="true"></div>
@@ -6507,6 +6518,8 @@ html:not(.reg-hidden) .cl-colleague-only{display:none!important}
   <textarea class="dev-edit-text" id="devEditText" aria-label="範本內容全螢幕編輯"></textarea>
 </div>
 <!-- 全螢幕打字：點多行文字欄位開啟，大字看清整段內容，
+     「關閉」只關編輯區、留在本頁（v514 boss 定案新增，
+     文字打字時已即時同步回欄位，不跳下一題），
      「清除」清掉文字留在編輯區重打，「完成」寫回欄位、
      關閉並跳下一個問題 -->
 <div class="fs-edit-back hidden" id="fsEditBack" role="dialog" aria-modal="true" aria-labelledby="fsEditTitle">
@@ -6516,6 +6529,7 @@ html:not(.reg-hidden) .cl-colleague-only{display:none!important}
   </div>
   <textarea class="fs-edit-text" id="fsEditText" aria-label="全螢幕打字"></textarea>
   <div class="fs-edit-foot">
+    <button type="button" class="btn fs-edit-close" id="btnFsClose" aria-label="關閉，留在本頁（文字已即時同步）">關閉</button>
     <button type="button" class="btn fs-edit-clear" id="btnFsClear" aria-label="清除全部文字">清除</button>
     <button type="button" class="btn primary fs-edit-done" id="btnFsDone" aria-label="完成，關閉並跳下一個問題">完成</button>
   </div>
@@ -7087,14 +7101,28 @@ html:not(.reg-hidden) .cl-colleague-only{display:none!important}
            同事版只看介面整理＋v478／v477
            （cl-colleague-only），看不到聯單相關版本 -->
       <li class="changelog-item is-latest cl-reg-only">
-        <div class="changelog-head"><span class="changelog-ver">v513</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/30</span></div>
+        <div class="changelog-head"><span class="changelog-ver">v514</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/30</span></div>
+        <p class="cl-brief"><span class="nb">全螢幕打字新增關閉按鍵</span><span class="nb">留在本頁不跳題</span>。</p>
+        <ul class="cl-detail">
+          <li>boss 定案「這邊需要新增一個關閉的按鍵」：肇事經過、補充意見、傷者經過等全螢幕打字畫面下方改「關閉／清除／完成」三顆。按「關閉」只關編輯區、留在本頁，不跳下一題（文字打字時已即時同步回欄位，關閉不會不見）；「清除」清掉重打、「完成」寫回並跳下一個問題照舊。封面版號同步 v514。</li>
+        </ul>
+      </li>
+      <li class="changelog-item is-latest cl-colleague-only">
+        <div class="changelog-head"><span class="changelog-ver">v514</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/30</span></div>
+        <p class="cl-brief"><span class="nb">全螢幕打字新增關閉按鍵</span><span class="nb">留在本頁不跳題</span>。</p>
+        <ul class="cl-detail">
+          <li>肇事經過、補充意見、傷者經過等全螢幕打字畫面下方改「關閉／清除／完成」三顆。按「關閉」只關編輯區、留在本頁，不跳下一題（文字打字時已即時同步回欄位，關閉不會不見）；「清除」清掉重打、「完成」寫回並跳下一個問題照舊。</li>
+        </ul>
+      </li>
+      <li class="changelog-item cl-reg-only">
+        <div class="changelog-head"><span class="changelog-ver">v513</span><span class="changelog-date">2026/12/30</span></div>
         <p class="cl-brief"><span class="nb">電腦版開啟加速</span><span class="nb">封面先出現</span>。</p>
         <ul class="cl-detail">
           <li>boss 回報「電腦板開筆錄都要好久」：封面／封底三時段圖重新壓縮，開頁只先載目前時段封面圖，其他時段與封底圖等空檔或切換時段才載；重開走快取確認、不再每次整頁重下載，檢查更新照舊抓版號比對，有新版顯示紅色請更新；留言提醒、範本同步、檢查更新改封面出現後空檔才連線，不跟封面搶載入。填寫、預覽、分享上傳操作照舊，封面版號同步 v513。</li>
         </ul>
       </li>
-      <li class="changelog-item is-latest cl-colleague-only">
-        <div class="changelog-head"><span class="changelog-ver">v513</span><span class="changelog-now">目前版本</span><span class="changelog-date">2026/12/30</span></div>
+      <li class="changelog-item cl-colleague-only">
+        <div class="changelog-head"><span class="changelog-ver">v513</span><span class="changelog-date">2026/12/30</span></div>
         <p class="cl-brief"><span class="nb">電腦版開啟加速</span><span class="nb">封面先出現</span>。</p>
         <ul class="cl-detail">
           <li>電腦版開啟加速：封面圖重新壓縮，開頁只先載目前時段那張，重開走快取確認、不再每次整頁重下載；檢查更新照舊，有新版顯示紅色請更新。填寫、預覽、分享上傳操作照舊。</li>
@@ -7109,20 +7137,6 @@ html:not(.reg-hidden) .cl-colleague-only{display:none!important}
       </li>
       <li class="changelog-item cl-colleague-only">
         <div class="changelog-head"><span class="changelog-ver">v512</span><span class="changelog-date">2026/12/30</span></div>
-        <p class="cl-brief"><span class="nb">介面整理</span><span class="nb">操作照舊</span>。</p>
-        <ul class="cl-detail">
-          <li>介面整理，筆錄填寫、預覽、分享上傳操作照舊。</li>
-        </ul>
-      </li>
-      <li class="changelog-item cl-reg-only">
-        <div class="changelog-head"><span class="changelog-ver">v511</span><span class="changelog-date">2026/12/30</span></div>
-        <p class="cl-brief"><span class="nb">聯單預覽列印按鍵刪除</span><span class="nb">只留上一題／放大看</span>。</p>
-        <ul class="cl-detail">
-          <li>boss 定案「列印刪除」：聯單預覽上方「列印」按鍵拿掉，只留「上一題／放大看」，下面「分享即上傳雲端」、空白版／貼上原戳照舊；要印聯單走分享／下載 PDF 再列印。聯單照舊同事版隱藏、正式再推出，封面版號同步 v511。</li>
-        </ul>
-      </li>
-      <li class="changelog-item cl-colleague-only">
-        <div class="changelog-head"><span class="changelog-ver">v511</span><span class="changelog-date">2026/12/30</span></div>
         <p class="cl-brief"><span class="nb">介面整理</span><span class="nb">操作照舊</span>。</p>
         <ul class="cl-detail">
           <li>介面整理，筆錄填寫、預覽、分享上傳操作照舊。</li>
@@ -10684,7 +10698,9 @@ function revealFieldBelowTopbar(el){
 })();
 /* ---------- 全螢幕打字（多行文字欄位） ----------
    點肇事經過、補充意見、傷者經過／傷勢等文字框，跳出整片
-   大文字框打字，下方「清除／完成」：清除清掉文字留在編輯區
+   大文字框打字，下方「關閉／清除／完成」（v514 boss 定案
+   新增關閉）：關閉只關編輯區、留在本頁不跳下一題（文字已
+   即時同步，不遺失）；清除清掉文字留在編輯區
    重打；完成寫回原欄位、關閉並跳下一個問題（合併頁跳本頁
    下一題置中亮起或聚焦接著填，本頁最後一欄／單欄頁等同按
    「下一題」翻頁）。打字即時同步回原欄位並發 input 事件，
@@ -10696,6 +10712,7 @@ function revealFieldBelowTopbar(el){
   var text=document.getElementById("fsEditText");
   var title=document.getElementById("fsEditTitle");
   var count=document.getElementById("fsEditCount");
+  var closeBtn=document.getElementById("btnFsClose");
   var clearBtn=document.getElementById("btnFsClear");
   var doneBtn=document.getElementById("btnFsDone");
   if(!back || !text || !stage) return;
@@ -10799,9 +10816,12 @@ function revealFieldBelowTopbar(el){
     syncToTarget();
   });
   /* 先擋下失焦讓點按完成，鍵盤不先收起造成版面跳動 */
-  [clearBtn,doneBtn].forEach(function(btn){
-    btn.addEventListener("pointerdown",function(e){ e.preventDefault(); });
+  [closeBtn,clearBtn,doneBtn].forEach(function(btn){
+    if(btn) btn.addEventListener("pointerdown",function(e){ e.preventDefault(); });
   });
+  /* v514 關閉：只關編輯區、留在本頁不跳下一題；
+     文字打字時已即時同步回原欄位，關閉不遺失（同 Esc） */
+  if(closeBtn) closeBtn.onclick=function(){ close(); };
   clearBtn.onclick=function(){
     text.value="";
     dirty=true;
@@ -13990,7 +14010,7 @@ function injuredFieldHtml(f,val,rec){
   var h='<div class="field'+(f.half?" half":"")
     +'" data-field-id="'+f.id+'">';
   if(f.type==="textarea"){
-    /* 多行文字點欄位全螢幕打字（清除／完成，完成跳下一個問題） */
+    /* 多行文字點欄位全螢幕打字（關閉／清除／完成，關閉留在本頁、完成跳下一個問題） */
     h+='<label for="inj_'+f.id+'">'+esc(f.label)+'</label>'
       +'<textarea id="inj_'+f.id+'" aria-label="'+esc(f.label)
       +'" placeholder="'+esc(f.placeholder||"")+'">'
