@@ -8,8 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if [ -f bilu-v476.html ]; then
-          git mv -f bilu-v476.html index.html
+          if [ -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html ]; then
+          git mv -f jiao-tong-shi-gu-tan-hua-ji-lu-biao-hu-dong-biao-dan.html index.html
           pip install -q pillow
           python3 - <<'PY'
           import re, base64, io, json
@@ -24,7 +24,7 @@ jobs:
                   continue
               ctx = s[max(0, m.start()-500):m.start()].lower()
               score = 0
-              for k, w in [('476', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
+              for k, w in [('478', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
                   if k in ctx: score += w
               if im.width == im.height: score += 30
               if im.width >= 512: score += 20
