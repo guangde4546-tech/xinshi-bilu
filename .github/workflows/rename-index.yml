@@ -24,7 +24,7 @@ jobs:
                   continue
               ctx = s[max(0, m.start()-500):m.start()].lower()
               score = 0
-              for k, w in [('478', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
+              for k, w in [('479', 50), ('home-icon', 50), ('icon', 20), ('manifest', 10), ('apple-touch', 20)]:
                   if k in ctx: score += w
               if im.width == im.height: score += 30
               if im.width >= 512: score += 20
